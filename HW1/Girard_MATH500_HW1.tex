@@ -1,0 +1,379 @@
+\documentclass[addpoints,12pt,answers]{exam}
+\usepackage{amsmath, amsthm, amssymb}
+\usepackage{accents}
+\usepackage[margin=1in]{geometry}  % set the margins to 1in on all sides
+\usepackage{color}
+\usepackage{xspace}
+\usepackage{xcolor}
+%Author wrote it needing bmacros, I changed it to work with a different location of the file relative to this .tex file.
+\input{../bmacros}
+\newcommand{\mybox}[1]{\fbox{\parbox[h]{0.9\linewidth}{#1}}}
+\pagestyle{empty}
+
+\definecolor{coloradoRed}{rgb}{0.80,0.27,0.16}
+\renewcommand{\solutiontitle}{\noindent\textcolor{coloradoRed}{\textbf{Answer:}}\par\noindent}
+\usepackage{enumitem}
+\usepackage{bbm}
+\usepackage{bbold}
+
+\begin{document}
+
+\begin{flushleft}
+
+\textbf{Department of Applied Mathematics and Statistics}
+
+\textbf{COLORADO SCHOOL OF MINES}\\
+
+
+MATH $500$: Linear Vector Spaces \\
+Charles Girard
+\end{flushleft}
+
+\begin{center}
+{\bf Homework 01} \\
+{\bf Due Friday, September 11, 2026} \\
+\end{center}
+
+\noindent
+
+\hrulefill
+\vskip 0.1truein
+
+\begin{questions}
+
+%\item %Ex.1.2.13 (Piziak-Odell)
+%Assume that $\mA$ and $\mB$ are square matrices and that their product $\mA\mB$ is invertible. Show that $\mA$ and $\mB$ must also be invertible.
+
+\question[10] Recall that for $A \in \mathbb{R}^{p \times p}$, the \textbf{trace} of $A$ is defined by $$\tr(A) = \sum_{k=1}^p A_{kk}.$$
+Prove that if $A \in \mathbb{R}^{p \times q}$ and $B \in \mathbb{R}^{q \times p}$, then $$\tr(AB) = \tr(BA).$$ \\
+
+\begin{solution}
+\begin{proof}
+We begin by decomposing $A$ and $B$ using column and row notation:
+$$
+A  = \begin{bmatrix} a^c_1 & a^c_2 & \cdots & a^c_q \end{bmatrix} = \begin{bmatrix} a^r_1 \\ a^r_2 \\ \vdots \\ a^r_p \end{bmatrix},
+$$
+$$
+B  = \begin{bmatrix} b^c_1 & b^c_2 & \cdots & b^c_p \end{bmatrix} = \begin{bmatrix} b^r_1 \\ b^r_2 \\ \vdots \\ b^r_q \end{bmatrix},
+$$
+where $a^c_i$ is the $i^{th}$ column of $A$, $a^r_i$ is the $i^{th}$ row of $A$, and similarly for $B$.
+Then we can write the product $AB$ as
+$$
+AB = 
+\begin{bmatrix}
+\ a^r_1 b^c_1 &  &  &  \\
+ & a^r_2 b^c_2 & &  \\
+ & & \ddots & \\
+ & & & a^r_p b^c_p
+\end{bmatrix}
+$$
+where we don't bother to identify the off-diagonal elements since they will not contribute to the trace:
+$$
+\tr(AB) = \sum_{i=1}^p a^r_i b^c_i.
+$$
+Note that we can decompose further which will be useful to us:
+$$
+a^r_i b^c_i = \sum_{j=1}^q a_{ij} b_{ji},
+$$
+which enables us to write the trace as
+$$
+\tr(AB) = \sum_{\substack{i=\{1, \dots, p\} \\ j=\{1, \dots, q\}}} a_{ij} b_{ji}.
+$$
+Now we can do the same for $BA$ and using the commutative property of multiplication and addition, we can write
+$$
+\tr(BA) = \sum_{\substack{j=\{1, \dots, q\} \\ i=\{1, \dots, p\}}} b_{ji} a_{ij} = \sum_{\substack{i=\{1, \dots, p\} \\ j=\{1, \dots, q\}}} a_{ij} b_{ji} = \tr(AB).
+$$
+\end{proof}
+\end{solution}
+
+\question A square matrix $A$ is called \textbf{skew-symmetric} if $A^T = -A$.
+\begin{parts}
+\part[4] Show that if $A$ is any square matrix, then $A+ A^T$ is symmetric and $A - A^T$ is skew-symmetric. 
+\part[6] Show that any square matrix $A$ can be written as $A = A_1+A_2$ where $A_1$ is symmetric and $A_2$ is skew-symmetric. Find representations for both $A_1$ and $A_2$ in terms of $A$ and $A^T$.
+\end{parts}
+
+\begin{solution}
+\begin{enumerate}[label=(\alph*)]
+	
+	\item \begin{proof}
+	Suppose $A$ is any square matrix. Define $S := A + A^T$ and $K := A - A^T$. Then we have
+	\[
+	\begin{aligned}
+	s_{ij} = a_{ij} + a_{ji} = a_{ji} + a_{ij} = s_{ji} \implies S^T = S, \\
+	k_{ij} = a_{ij} - a_{ji} = -(a_{ji} - a_{ij}) = -k_{ji} \implies K^T = -K.
+	\end{aligned}
+	\]
+	\end{proof}
+
+	\item \begin{proof}
+		We start by supposing we can write any $A$ as
+		\begin{align}
+			A &= A_1 + A_2, \tag{1}\label{eq:decomposition} \\
+			\text{s.t.} \quad A_1 &= A_1^T, \tag{2}\label{eq:symmetric} \\
+			A_2 &= -A_2^T. \tag{3}\label{eq:skew}
+		\end{align}
+		To complete the proof we will solve for $A_1$ and $A_2$ in terms of $A$ and $A^T$ with the system of equations:
+		\[
+		\begin{array}{lllll}
+			A = A_1 + A_2,
+			&
+			&A^T = A_1^T + A_2^T 
+			&\eqref{eq:decomposition}
+			&
+			\\[4pt]
+			A = A_1 + A_2,
+			&
+			&A^T = A_1 - A_2
+			&\implies 
+			&A_1 = A^T + A_2 \quad \eqref{eq:symmetric},\eqref{eq:skew}
+			\\[4pt]
+			A = A^T + A_2 + A_2
+			&\implies 
+			&A_2 = \frac{1}{2}(A-A^T),
+			&
+			&A_1 = A^T + \frac{1}{2}(A-A^T)
+			\\[4pt]
+			&
+			&A_2 = \frac{1}{2}(A-A^T),
+			&
+			&A_1 = \frac{1}{2}(A+A^T)
+		\end{array}
+		\]
+	By doing this, we have shown that for every square matrix $A$, we can write it as the sum of a symmetric matrix $A_1$ and a skew-symmetric matrix $A_2$.	
+	\end{proof}
+\end{enumerate}
+\end{solution}
+
+%\question[10]  Let $A, B \in \mathbb{C}^{p \times p}$ be Hermitian matrices. Prove that $AB$ is Hermitian if and only if $A$ and $B$ commute (i.e. $AB = BA$). \\
+
+%\question[10] Let $A, B$, and $A+B$ be nonsingular matrices. Show that $A^{-1} + B^{-1}$ is nonsingular. (\emph{Hint: Compute a formula for $(A^{-1} + B^{-1})^{-1}$ first.})
+
+\question[10] Let $A \in \mathbb{R}^{p \times q}$ and $B \in \mathbb{R}^{q \times r}$ be given. Prove
+$$\mathrm{rank}(AB) \leq \mathrm{rank}(A).$$ (\emph{Hint: Show $\mathrm{Range}(AB)$ is a subspace of $\mathrm{Range}(A)$}) 
+
+\begin{solution} \begin{proof}
+	Begin with the rigorous definition of the range of a matrix:
+	\[
+		\begin{aligned}
+		\mathrm{Range}(A) = \{z \in \mathbb{R}^p : \exists y \in \mathbb{R}^q \text{ s.t. } z = Ay\}. \\
+		\mathrm{Range}(AB) = \{\tilde{z} \in \mathbb{R}^p : \exists x \in \mathbb{R}^r \text{ s.t. } \tilde{z} = ABx\}.
+		\end{aligned}
+	\]
+	Let $\tilde{y} := Bx \in \mathrm{Range}(B) \subseteq \mathbb{R}^q$. Then we can write:
+	\[
+		\mathrm{Range}(AB) = \{\tilde{z} \in \mathbb{R}^p : \exists \tilde{y} \in \mathrm{Range}(B) \text{ s.t. } \tilde{z} = A\tilde{y}\}.
+	\]
+	Now suppose that $\tilde{z} \in \mathrm{Range}(AB)$:
+	\[
+		\tilde{z} = A\tilde{y}, \quad \tilde{y} \in \mathrm{Range}(B) \subseteq \mathbb{R}^q \implies \tilde{z} \in \mathrm{Range}(A).
+	\]
+	Therefore:
+	\[ \begin{aligned}
+		\mathrm{Range}(AB) \subseteq \mathrm{Range}(A) \\
+		\implies \dim(\mathrm{Range}(AB)) \leq \dim(\mathrm{Range}(A)) \\
+		\implies \mathrm{Rank}(AB) \leq \mathrm{Rank}(A).
+	\end{aligned} \]
+
+\end{proof} \end{solution}
+
+\question Consider the set $V = \{x \in \mathbb{R}^n: x_i > 0 \text{ for all } i\}$, sometimes referred to as the \textbf{positive orthant} of $\mathbb{R}^n$. $V$ is not a vector space under the usual definitions of addition and multiplication. In this exercise you will show that $V$ can be made into a vector space if we choose the following non-standard versions of vector addition and scalar multiplication:
+\begin{align*}
+	u\oplus v &= \exp\left(\ln(u) + \ln(v)\right), \\
+	\alpha \odot u &= \exp\left(\alpha \ln(u)\right),
+\end{align*}
+where
+\begin{align*}
+\ln(u) = \begin{bmatrix} \ln(u_1) &  \cdots & \ln(u_n) \end{bmatrix}^{\top}, \quad \exp(u) = \begin{bmatrix} e^{u_1} & \cdots & e^{u_n} \end{bmatrix}^{\top}.
+\end{align*}
+
+\begin{parts}
+	\part[3] Prove that if $u,v \in V$, then $u \oplus v \in V$.
+	\part[3] Prove that if $u,v \in V$, then $u \oplus v = v\oplus u$.
+	\part[3] Show that $V$ has a zero vector. What is it?
+	\part[3] Show that every $u\in V$ has an additive inverse in $V$.
+	\part[3] Show that for every $u \in V$ and $\alpha \in \mathbb{R}$, $\alpha \odot u \in V$.
+\end{parts}
+
+\begin{solution} \begin{enumerate}[label=(\alph*)]
+	\item \begin{proof}
+		Suppose $u, v \in V$:
+		\[
+			u_i, v_i > 0 \tag{1}\label{eq:positive}, \\
+		\]
+		and let $z = u \oplus v$. Then we have
+		\[
+			z_i = \exp(\ln(u_i) + \ln(v_i)) > 0 \text{ by } \eqref{eq:positive}	
+		\]
+		since the logarithm of a positive number is a defined real number and the exponential of any real number is positive.
+		Therefore $z \in V$ as every element of $z$ will certainly be positive.
+		\end{proof}
+
+	\item \begin{proof}
+		Still letting $z = u \oplus v$, we also let $w = v \oplus u$. Then we have
+		\[
+			z_i = \exp(\ln(u_i) + \ln(v_i)) = \exp(\ln(v_i) + \ln(u_i)) = w_i,
+		\]
+		since real number addition is commutative. Therefore $z = w$ and in general, $u \oplus v = v \oplus u$.
+	\end{proof}
+
+	\item \begin{proof}
+		We define:
+		\[
+		\mathbbm{1} := \begin{bmatrix} 1 \\ 1 \\ \vdots \\ 1 \end{bmatrix} \in V.
+		\]
+		We can verify that $\mathbbm{1}$ acts as a zero vector under the operation $\oplus$, considering $z = u \oplus \mathbbm{1}$:
+		\[
+			z_i = \exp(\ln(u_i) + \ln(\mathbbm{1}_i)) = \exp(\ln(u_i) + \ln(1)) = \exp(\ln(u_i) + 0) = u_i,
+		\]
+		and so $u \oplus \mathbbm{1} = u$ for any $u \in V$. A similar argument can be made for $\alpha \odot \mathbbm{1} = \mathbbm{1}$ for any $\alpha \in \mathbb{R}$. Let $z= \alpha \odot \mathbbm{1}$:
+		\[
+			z_i = \exp(\alpha \ln(\mathbbm{1}_i)) = \exp(\alpha \ln(1)) = \exp(\alpha \cdot 0) = \exp(0) = 1 = \mathbbm{1}_i.
+		\]
+		Therefore $\mathbbm{1}$ is the zero vector of $V$ under the operations $\oplus$ and $\odot$.
+	\end{proof}
+
+	\item \label{item:inverse_notation} \begin{proof}
+		We define the additive inverse of $u$ as $\overset{*}{u}$ where $u \oplus \overset{*}{u} = \mathbbm{1}$. Then we have
+		\[
+			\exp(\ln(u_i) + \ln(\overset{*}{u}_i)) = 1
+		\]
+		And so we have
+		\[
+		\begin{aligned}
+			\ln(u_i) + \ln(\overset{*}{u}_i) &= 0 \\
+			\ln(\overset{*}{u}_i) &= -\ln(u_i) \\
+			\overset{*}{u}_i &= \exp(-\ln(u_i)) = \frac{1}{u_i} > 0
+		\end{aligned}\]
+		Therefore $\overset{*}{u} \in V$ and exists for every $u \in V$.
+	\end{proof}
+
+	\item \begin{proof}
+		Once again we consider the operation's result emelemtwise, letting $z = \alpha \odot u$:
+		\[
+			z_i = \exp(\alpha \ln(u_i)) > 0
+		\]
+		since $u_i > 0$, since the logarithm of a positive number is a defined real number and the exponential of any real number is positive. Therefore $z \in V$ as every element of $z$ will certainly be positive.
+	\end{proof}
+\end{enumerate}
+\end{solution}
+
+\question Suppose $v_1, ..., v_n \in \RR^p$ and let $S = \{ v_1, .., v_n\}$.
+\begin{parts}
+	\part[5] Prove that if $S$ is linearly dependent and $v_{n+1}, ..., v_m \in \RR^p$ for some $m > n$, then the set $S \bigcup \{v_{n+1}, ..., v_m\}$ is also linearly dependent.
+	\part[5] Prove that if $S$ is linearly independent then any non-empty subset of $S$ is also linearly independent. \emph{\underline{Hint:} Proof by contradiction may be useful.} \\
+\end{parts}	
+
+\begin{solution}\begin{enumerate}[label=(\alph*)]
+	\item \begin{proof}
+		Suppose $S$ is linearly dependent and let $v_{n+1}, \dots, v_m \in \mathbb{R}^p$ for some $m > n$. Then there exists a non-trivial $\{\alpha_i\}_{i \in \{1,2,...,n\}}$ such that
+		\[
+			\underset{i \in \{1,2,\dots , n \}}{\sum} \alpha_i v_i = 0.
+		\]
+		Then let $\{\alpha_i\}_{i \in \{n+1,n+2, \dots, m\}} = \{0, 0, \dots, 0\}$ and we have
+		\[
+			\underset{i \in \{1,2,\dots , m \}}{\sum} \alpha_i v_i = 0.
+		\]
+		Which is a non-trivial solution, therefore $S \bigcup \{v_{n+1}, ..., v_m\}$ is linearly dependent.
+	\end{proof}
+
+	\item \begin{proof}
+		Suppose that $\tilde{S}$ is a non-empty subset of $S$ and that $\tilde{S}$ is linearly dependent. Then there exists a non-trivial solution $\{\tilde{\alpha}_i\}_{v_i \in \tilde{S}}$ to the linear dependence equation for $\tilde{S}$.
+		Then define a new set of coefficients $\{\alpha_i\}_{i \in \{1,2,...,n\}}$ such that
+		\[
+			\alpha_i = \begin{cases}
+				\tilde{\alpha}_i, & v_i \in \tilde{S} \\
+				0, & v_i \notin \tilde{S}
+			\end{cases}
+		\]
+		Then we have a non-trivial solution to the linear dependence equation for $S$.
+		Therefore, if $\tilde{S}$ is linearly dependent, then $S$ is also linearly dependent. By the contrapositive, if $S$ is linearly independent, then any non-empty subset of $S$ is also linearly independent.
+	\end{proof}
+\end{enumerate}\end{solution}
+
+\question For any finite dimensional vector space $\mcV$ over $\mathbb{K}$ define the dual vector space as 
+\begin{equation*}
+	\mcV^{\star} := \{T: \mcV \to \mathbb{K} , \ T \text{ is linear} \}
+\end{equation*}
+\begin{parts}
+	\part[4] Convince yourself that $\mcV^{\star}$ is a vector space. Explicitly show that $\mcV^{\star}$ is closed under addition and scalar multiplication, has a zero vector, and has additive inverses. {\em you don't need to show all the technical conditions, e.g. associativity of addition and so on}. \\
+	
+	\part[6] For any basis $B$ of $\mcV$, construct a corresponding basis $B^{\star}$ of $\mcV^{\star}$. 
+\end{parts}
+
+\begin{solution} \begin{enumerate}[label=(\alph*)]
+	\item \begin{proof}
+		Suppose $\xi, \eta \in \mcV^{\star}$. Then we use these to define addition in the dual space:
+		\[
+			(\xi + \eta)(v) := \xi(v) + \eta(v), \quad v \in \mcV.
+		\]
+		Then we set out to show that the sum is linear, hence also in the dual space:
+		\[ \begin{aligned}
+			&(\xi + \eta)(u+v) = \xi(u+v) + \eta(u+v) & \\  &= \xi(u) + \xi(v) + \eta(u) + \eta(v) = (\xi + \eta)(u) + (\xi + \eta)(v), &\quad u \in \mcV \\
+			&(\xi + \eta)(cv) = \xi(cv) + \eta(cv) = c\xi(v) + c\eta(v) = c(\xi + \eta)(v), &\quad c \in \mathbb{K}.
+		\end{aligned} \]
+		therefore the dual space is closed under addition.
+		Now we define scalar multiplication in the dual space and show that the dual space is closed under multiplication by proving that $\alpha \xi$ is linear:
+		\[ \begin{aligned}
+			&(\alpha \xi)(v) := \alpha \xi(v), &\quad  \alpha \in \mathbb{K} \\
+			&(\alpha \xi)(u+v) = \alpha \xi(u+v) = \alpha \xi(u) + \alpha \xi(v) = (\alpha \xi)(u) + (\alpha \xi)(v), \\
+			&(\alpha \xi)(cv) = \alpha \xi(cv) = \alpha c \xi(v) = c (\alpha \xi)(v).
+		\end{aligned} \]
+		Penultimately,  define the zero vector in the dual space as $\mathbb{0}^{\star}$ such that $\mathbb{0}^{\star}(v) = 0$ for all $v \in \mcV$. Then we have
+		\[ \begin{aligned}
+			(\xi + \mathbb{0}^{\star})(v) = \xi(v) + \mathbb{0}^{\star}(v) = \xi(v) + 0 = \xi(v) \implies \xi + \mathbb{0}^{\star} = \xi, \\
+			(\alpha \mathbb{0}^{\star})(v) = \alpha \mathbb{0}^{\star}(v) = \alpha 0 = 0 \implies \alpha \mathbb{0}^{\star} = \mathbb{0}^{\star}.
+		\end{aligned} \]
+		Finally, we define the additive inverse of $\xi$ as $\overset{*}{\xi}$ such that $\overset{*}{\xi}(v) = -\xi(v)$ for all $v \in \mcV$. Then we have
+		\[
+			(\xi + \overset{*}{\xi})(v) = \xi(v) + \overset{*}{\xi}(v) = \xi(v) - \xi(v) = 0 \implies \xi + \overset{*}{\xi} = \mathbb{0}^{\star}.
+		\]
+		Note that the author uses the notation $\overset{*}{\cdot}$ to denote additive inverses because they've found that the notation $-\cdot$ can imply scalar multiplication by $-1$ which is not always the construction of the additive inverse (For example, see \ref{item:inverse_notation})
+	\end{proof}
+
+	\item \begin{proof}
+		Suppose $B = \{v_1, v_2, \dots, v_n\}$ is a basis of $\mcV$. Then let a basis vector of $B^{\star}$ be denoted by $\xi_i$ such that
+		\[
+			\xi_i(v) := \alpha_i, \quad v = \underset{j \in \{1, 2, \dots, n\}}{\sum} \alpha_j v_j.
+		\]
+		In other words, $\xi_i$ outputs the $i^{th}$ coefficient of the linear combination of basis vectors that make up $v$. Then we can prove that $B^{\star} = \{\xi_1, \xi_2, \dots, \xi_n\}$ is a basis of $\mcV^{\star}$ by showing that it is linearly independent and spans the dual space.
+		\begin{itemize}
+			\item \textbf{Linear Independence:} 
+			Suppose there exists a non-trivial set of scalars $\{\beta_i\}_{i \in \{1, 2, \dots, n\}}$ such that 
+			\[
+				\underset{i \in \{1, 2, \dots, n\}}{\sum} \beta_i \xi_i = \mathbb{0}^{\star}.
+			\]
+			Then for any $v \in \mcV$ we have
+			\[
+				\underset{i \in \{1, 2, \dots, n\}}{\sum} \beta_i \xi_i(v) = 0, \quad \forall v \in \mcV,
+			\]
+			which can be rewritten as
+			\[
+				\underset{i \in \{1, 2, \dots, n\}}{\sum} \beta_i \alpha_i = 0, \quad \forall \{\alpha_i\}_{i \in \{1, 2, \dots, n\}}
+			\]
+			Since $\{\beta_i\}$ is non-trivial, there exists a nonzero entry $\beta_k \neq 0$. Then we can choose a new $\{\alpha_i\}$ such that $\alpha_k = 1$ and $\alpha_i = 0$ for all $i \neq k$. This gives
+			\[
+				\underset{i \in \{1, 2, \dots, n\}}{\sum} \beta_i \alpha_i = \beta_k \cdot 1 + 0 = \beta_k \neq 0,
+			\]
+			which means that the original assumption that $\{\beta_i\}$ is non-trivial is false. Therefore $B^{\star}$ is linearly independent.
+			\item \textbf{Spanning:}
+			Suppose $\xi \in \mcV^{\star}$. Then we can describe $\xi$ in terms of how it acts on the basis vectors of $\mcV$:
+			\[
+				\xi(v_j) = \gamma_j, \quad j \in \{1, 2, \dots, n\}
+			\]
+			Because $\xi$ is linear and $B$ is a basis of $\mcV$, we have fully defined $\xi$:
+			\[
+				\xi(v) = \underset{j \in \{1, 2, \dots, n\}}{\sum} \gamma_j \alpha_j,
+			\]
+			since there is only one $\{\alpha_i\}$ for every $v \in \mcV$. Then we can write $\xi$ as a linear combination of the basis vectors of $B^{\star}$:
+			\[
+				\xi = \underset{j \in \{1, 2, \dots, n\}}{\sum} \gamma_j \xi_j.
+			\]
+			Thus $B^{\star}$ spans $\mcV^{\star}$.
+		\end{itemize}
+
+	\end{proof}
+\end{enumerate}\end{solution}
+
+\end{questions}
+
+\end{document}

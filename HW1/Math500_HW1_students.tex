@@ -1,0 +1,91 @@
+\documentclass[addpoints,12pt,answers]{exam}
+\usepackage{amsmath, amsthm, amssymb}
+\usepackage{accents}
+\usepackage[margin=1in]{geometry}  % set the margins to 1in on all sides
+\usepackage{color}
+\usepackage{xspace}
+\usepackage{xcolor}
+%Author wrote it needing bmacros, I changed it to work with a different location of the file relative to this .tex file.
+\input{../bmacros}
+\newcommand{\mybox}[1]{\fbox{\parbox[h]{0.9\linewidth}{#1}}}
+\pagestyle{empty}
+
+\begin{document}
+
+\noindent
+{Math 500 \hfill Homework Assignment 1 Fall 2026}
+%\vskip 0.1truein
+\bigskip
+\begin{quote}\emph{This is your first HW assignment. It is due {\bf Friday September 11th, at 11:59pm}. As always, you are welcome to discuss homework questions with your classmates, your instructor, or an AI system. However, the work you submit must ultimately be your own. In evaluating whether your work is your own, you might ask yourself the following questions:}
+\begin{enumerate}
+	\item {\em Did I write my answer myself?}
+	
+	\item {\em Do I understand my answer, and could I explain it?}
+\end{enumerate}
+\emph{If the answer to both is ``Yes'', then you are good!
+} \\
+\end{quote}
+\hrulefill
+\vskip 0.1truein
+
+\begin{questions}
+
+%\item %Ex.1.2.13 (Piziak-Odell)
+%Assume that $\mA$ and $\mB$ are square matrices and that their product $\mA\mB$ is invertible. Show that $\mA$ and $\mB$ must also be invertible.
+
+\question[10] Recall that for $A \in \mathbb{R}^{p \times p}$, the \textbf{trace} of $A$ is defined by $$\tr(A) = \sum_{k=1}^p A_{kk}.$$
+Prove that if $A \in \mathbb{R}^{p \times q}$ and $B \in \mathbb{R}^{q \times p}$, then $$\tr(AB) = \tr(BA).$$ \\
+
+
+
+\question A square matrix $A$ is called \textbf{skew-symmetric} if $A^T = -A$.
+\begin{parts}
+\part[4] Show that if $A$ is any square matrix, then $A+ A^T$ is symmetric and $A - A^T$ is skew-symmetric. 
+\part[6] Show that any square matrix $A$ can be written as $A = A_1+A_2$ where $A_1$ is symmetric and $A_2$ is skew-symmetric. Find representations for both $A_1$ and $A_2$ in terms of $A$ and $A^T$.
+\end{parts}
+
+
+%\question[10]  Let $A, B \in \mathbb{C}^{p \times p}$ be Hermitian matrices. Prove that $AB$ is Hermitian if and only if $A$ and $B$ commute (i.e. $AB = BA$). \\
+
+%\question[10] Let $A, B$, and $A+B$ be nonsingular matrices. Show that $A^{-1} + B^{-1}$ is nonsingular. (\emph{Hint: Compute a formula for $(A^{-1} + B^{-1})^{-1}$ first.})
+
+\question[10] Let $A \in \mathbb{R}^{p \times q}$ and $B \in \mathbb{R}^{q \times r}$ be given. Prove
+$$\mathrm{rank}(AB) \leq \mathrm{rank}(A).$$ (\emph{Hint: Show $\mathrm{Range}(AB)$ is a subspace of $\mathrm{Range}(A)$}) 
+
+
+\question Consider the set $V = \{x \in \mathbb{R}^n: x_i > 0 \text{ for all } i\}$, sometimes referred to as the \textbf{positive orthant} of $\mathbb{R}^n$. $V$ is not a vector space under the usual definitions of addition and multiplication. In this exercise you will show that $V$ can be made into a vector space if we choose the following non-standard versions of vector addition and scalar multiplication:
+\begin{align*}
+	u\oplus v &= \exp\left(\ln(u) + \ln(v)\right), \\
+	\alpha \odot u &= \exp\left(\alpha \ln(u)\right),
+\end{align*}
+where
+\begin{align*}
+\ln(u) = \begin{bmatrix} \ln(u_1) &  \cdots & \ln(u_n) \end{bmatrix}^{\top}, \quad \exp(u) = \begin{bmatrix} e^{u_1} & \cdots & e^{u_n} \end{bmatrix}^{\top}.
+\end{align*}
+
+\begin{parts}
+	\part[3] Prove that if $u,v \in V$, then $u \oplus v \in V$.
+	\part[3] Prove that if $u,v \in V$, then $u \oplus v = v\oplus u$.
+	\part[3] Show that $V$ has a zero vector. What is it?
+	\part[3] Show that every $u\in V$ has an additive inverse in $V$.
+	\part[3] Show that for every $u \in V$ and $\alpha \in \mathbb{R}$, $\alpha \odot u \in V$.
+\end{parts}
+
+\question Suppose $v_1, ..., v_n \in \RR^p$ and let $S = \{ v_1, .., v_n\}$.
+\begin{parts}
+	\part[5] Prove that if $S$ is linearly dependent and $v_{n+1}, ..., v_m \in \RR^p$ for some $m > n$, then the set $S \bigcup \{v_{n+1}, ..., v_m\}$ is also linearly dependent.
+	\part[5] Prove that if $S$ is linearly independent then any non-empty subset of $S$ is also linearly independent. \emph{\underline{Hint:} Proof by contradiction may be useful.} \\
+\end{parts}	
+
+\question For any finite dimensional vector space $\mcV$ over $\mathbb{K}$ define the dual vector space as 
+\begin{equation*}
+	\mcV^{\star} := \{T: \mcV \to \mathbb{K} , \ T \text{ is linear} \}
+\end{equation*}
+\begin{parts}
+	\part[4] Convince yourself that $\mcV^{\star}$ is a vector space. Explicitly show that $\mcV^{\star}$ is closed under addition and scalar multiplication, has a zero vector, and has additive inverses. {\em you don't need to show all the technical conditions, e.g. associativity of addition and so on}. \\
+	
+	\part[6] For any basis $B$ of $\mcV$, construct a corresponding basis $B^{\star}$ of $\mcV^{\star}$. 
+\end{parts}
+\end{questions}
+
+\end{document}
