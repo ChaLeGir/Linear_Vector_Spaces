@@ -1,0 +1,404 @@
+\documentclass[addpoints,12pt,answers]{exam}
+\usepackage{amsmath, amsthm, amssymb}
+\usepackage{accents}
+\usepackage[margin=1in]{geometry}  % set the margins to 1in on all sides
+\usepackage{color}
+\usepackage{xspace}
+\input{../bmacros}
+\newcommand{\mybox}[1]{\fbox{\parbox[h]{0.9\linewidth}{#1}}}
+\pagestyle{empty}
+\usepackage[most]{tcolorbox}
+\definecolor{coloradoRed}{rgb}{0.80,0.27,0.16}
+\renewcommand{\solutiontitle}{\noindent\textcolor{coloradoRed}{\textbf{Answer:}}\par\noindent}
+\usepackage{enumitem}
+\usepackage{bbm}
+\usepackage{bbold}
+\pagestyle{empty}
+
+\begin{document}
+
+\begin{flushleft}
+
+\textbf{Department of Applied Mathematics and Statistics}
+
+\textbf{COLORADO SCHOOL OF MINES}\\
+
+
+MATH $500$: Linear Vector Spaces \\
+Charles Girard
+\end{flushleft}
+
+\begin{center}
+{\bf Homework 03} \\
+{\bf Due Friday, October 16, 2026} \\
+\end{center}
+
+\noindent
+
+
+\hrulefill
+\vskip 0.1truein
+
+\begin{questions}
+
+\question We know not all norms are induced by inner products. Given a vector space $\mcV$ over $\RR$ with a norm $\|\cdot\|$, is there a way to tell if it is induced by some inner product? The answer is yes, and it is given by the following theorem.
+
+\begin{theorem}
+Suppose $\|\cdot\|$ is a norm on $\mcV$ over $\RR$. Then $\|\cdot\|$ is induced by an inner product if
+\begin{equation}
+  \|u+v\|^2 + \|u-v\|^2 = 2\left(\|u\|^2 + \|v\|^2\right).
+  \label{eq:parallelogram}
+\end{equation}
+for all $u,v\in\mcV$. 
+\end{theorem}
+
+This question will walk you through the proof. First, define our {\em candidate} inner product as 
+ \begin{equation}
+    \label{eq:polarization}
+    \langle u,v\rangle = \frac{1}{4}\left(\|u+v\|^2 - \|u-v\|^2\right) \quad \text{(Polarization Identity)}.
+  \end{equation}
+  You will now show this satisfies the conditions to be an inner product. You will need to use the identity in \eqref{eq:parallelogram}. 
+\begin{parts}
+	\part[2] Show that $\langle 0,0\rangle = 0$.
+	\part[3] Show that $\langle v,v \rangle > 0$ if $v \neq 0$. 
+	\part[3] Show that $\langle v,u \rangle = \langle u,v\rangle$.
+	\part[6] Show that, for any $u,v,w\in\mcV$
+	\begin{equation*}
+    \langle u + v, w\rangle = \langle u,w\rangle + \langle v,w\rangle.
+  \end{equation*}
+  {\em \underline{Remark:} It is also true that $\langle \alpha u,v\rangle = \alpha\langle u,v\rangle$ but this is challenging to show, so we won't do so here.}
+\end{parts}
+
+\begin{solution}
+	\begin{enumerate}[label=\alph*)]
+		\item
+		$$
+			\langle 0,0 \rangle = \frac{1}{4}\left(\|0+0\|^2 - \|0-0\|^2\right) = \frac{1}{4}(0 - 0) = 0.
+		$$
+		\item
+		$$
+			\langle v, v \rangle = \frac{1}{4}\left( \|v+v\|^2 - \|v-v\|^2 \right) = \frac{1}{4}\left( \|2v\|^2 - \|0\|^2 \right) = \frac{1}{4}(4\|v\|^2 - 0) = \|v\|^2.
+		$$
+			By the positive definiteness of the norm, $\langle v,v\rangle = \|v\|^2 > 0$ if $v \neq 0$.
+		\item
+		Recall that the symmetry of the norm implies $\|-x\| = \|x\|$ for all $x \in \mcV$.
+		Therefore, we have $\|u-v\| = \|v-u\|$ for all $u,v \in \mcV$ and we get the following one-line proof:
+		$$
+			\langle v, u \rangle = \frac{1}{4}\left(\|v+u\|^2 - \|v-u\|^2\right) = \frac{1}{4}\left(\|u+v\|^2 - \|u-v\|^2\right) = \langle u,v\rangle.
+		$$
+		\item \begin{proof}
+		Lemma (by the symmetry of $\| \cdot \|$):
+		\begin{equation} \begin{aligned}
+			\langle -x, w \rangle &= \frac{1}{4}\left(\|-x+w\|^2 - \|-x-w\|^2\right) \\
+			&= \frac{1}{4}\left(\|x-w\|^2 - \|x+w\|^2\right) \\
+			&= -\frac{1}{4}\left(\|x+w\|^2 - \|x-w\|^2\right) \\
+			&= -\langle x, w \rangle.
+		\end{aligned}
+		\label{eq:negation}
+		\end{equation}
+		Therefore, $\langle u-v, w\rangle + \langle v-u, w\rangle = 0$.
+		\\ Lemma (by the parallelogram law):
+		\begin{equation}
+			\begin{aligned}
+				&\langle u+v, w \rangle + \langle u-v, w \rangle
+				\\ &= \frac{1}{4}\left(\|u+v+w\|^2 - \|u+v-w\|^2
+				+ \|u-v+w\|^2 - \|u-v-w\|^2\right)
+				\\ &\quad\because \|u+v+w\|^2 + \|u-v+w\|^2 = \|u+w+v\|^2 + \|u+w-v\|^2
+				\\ &\quad\quad = 2\|u+w\|^2 + 2\|v\|^2 \quad \text{by \eqref{eq:parallelogram}}
+				\\ &\quad\because \|u+v-w\|^2 + \|u-v-w\|^2 = \|u-w+v\|^2 + \|u-w-v\|^2
+				\\ &\quad\quad = 2\|u-w\|^2 + 2\|v\|^2 \quad \text{by \eqref{eq:parallelogram}}
+				\\ &= \frac{1}{4}\left(2\|u+w\|^2 + 2\|v\|^2 - 2\|u-w\|^2 - 2\|v\|^2\right)
+				\\ &= \frac{1}{2}\left(\|u+w\|^2 - \|u-w\|^2\right)
+				\\ &= 2\langle u,w\rangle.
+			\end{aligned}
+			\label{eq:parallel}
+		\end{equation}
+
+		Therefore we do some counterintuitive expansion on $\langle u+v, w \rangle$ with some noisy terms that will eventually cancel out:
+		\begin{equation}\begin{aligned}
+			\langle u+v, w \rangle &= \frac{1}{2}\left( 2\langle u+v, w \rangle + \langle u-v, w \rangle + \langle v-u, w \rangle \right) \quad \text{by \eqref{eq:negation}}
+			\\ &= \frac{1}{2} \left( \langle u+v, w \rangle + \langle u-v, w \rangle + \langle v+u, w \rangle + \langle v-u, w \rangle \right)
+			\\ &= \frac{1}{2}\left( 2\langle u, w \rangle + 2\langle v, w \rangle \right) \quad \text{by \eqref{eq:parallel}}
+			\\ &= \langle u, w \rangle + \langle v, w \rangle.
+		\end{aligned}
+		\end{equation}
+
+		\end{proof}
+	\end{enumerate}
+\end{solution}
+
+\question For both parts, let $\mcV$ be a Hilbert space over $\mathbb{K}$.
+\begin{parts}
+\part[4]  Suppose $\mcV$ is of dimension $n$. Suppose that $S = \{ v_1, ..., v_n\} \subset \mcV$ is an orthonormal basis for $\mcV$. Show that for every $u\in \mcV$ we have that:
+\begin{equation*}
+	\|u\|^2 = \sum_{k=1}^n |\alpha_k|^2 
+\end{equation*}
+where $\alpha_k = \langle v_k, u \rangle$ are the coefficients of $u$ with respect to this basis.
+\part[6] Now suppose that $\mcV$ is not necessarily finite-dimensional. Show that if $S = \{ v_1, ..., v_q\} \subset \mcV$ with $q \in \mathbb{N}$ is orthonormal, then for every $u \in \mcV$ we have
+$$\sum_{k=1}^q \vert \alpha_k \vert^2 \leq \| u \|^2 $$
+where $\alpha_k = \langle v_k, u \rangle$ for every $k = 1,...,q$.
+\noindent \underline{\emph{Hint:}} Consider $\displaystyle w = \sum_{k=1}^q \alpha_k v_k$ and $\langle u,w\rangle$. \\
+
+\end{parts}
+
+\begin{solution}
+\begin{enumerate}[label=\alph*)]
+	\item \begin{proof}Since $S$ is a basis for $\mcV$, we can write any $u \in \mcV$ as:
+		$$
+		u = \sum_{k=1}^n \alpha_k v_k.
+		$$
+		We also must use the fact that $S$ is orthonormal:
+		\begin{equation}
+			\langle v_i, v_j \rangle = \delta_{ij}, \quad \text{for all } i,j = 1, ..., n. \label{eq:orthonormal}
+		\end{equation}
+		That is, the inner product of any two basis vectors is $0$ if they are different (orthogonality) and $1$ if they are the same (normality).
+		And that the inner product is linear/conjugate linear:
+		\begin{equation}
+			\langle \sum_{i=1}^n \alpha_i v_i, \sum_{j=1}^n \alpha_j v_j \rangle = \sum_{i,j \in \{1, ..., n\}} \alpha_i \overline{\alpha_j} \langle v_i, v_j \rangle.
+			\label{eq:inner_product_expansion}
+		\end{equation}
+		Finally, $\mcV$ is a Hilbert space, so the norm is induced by the inner product:
+		\begin{equation}
+			\|u\|^2 = \langle u, u \rangle.
+		\label{eq:norm_induced}
+		\end{equation}
+		Therefore:
+		\begin{equation}
+		\begin{aligned}
+		\|u\|^2 &= \left\| \sum_{k=1}^n \alpha_k v_k \right\|^2
+		\\&= \langle \sum_{i=1}^n \alpha_i v_i, \sum_{j=1}^n \alpha_j v_j \rangle \quad \text{by \eqref{eq:norm_induced}}
+		\\&= \sum_{i,j \in \{1, ..., n\}} \alpha_i \overline{\alpha_j} \langle v_i, v_j \rangle \quad \text{by \eqref{eq:inner_product_expansion}}
+		\\&= \sum_{k=1}^n |\alpha_k|^2 \quad \text{by \eqref{eq:orthonormal}}
+		\end{aligned}
+		\label{eq:norm_expansion}
+		\end{equation} 
+	\end{proof}
+	\item \begin{proof} Let $\overset{*}{u} = u - \sum_{k=1}^q \alpha_k v_k$. 
+	That is, let $\overset{*}{u}$ be the component of $u$ outside the span of $S = \{v_1, ..., v_q\}$ is $\overset{*}{u}$. 
+	Then if we call $w = \sum_{k=1}^q \alpha_k v_k$, we have $u = \overset{*}{u} + w$. 
+	Notice that $\overset{*}{u}$ is orthogonal to each $v_k$ for $k = 1, ..., q$:
+	\begin{equation}
+		\begin{aligned}
+		\langle \overset{*}{u}, v_k \rangle &= \langle u - w, v_k \rangle 
+		\\ &= \langle u, v_k \rangle - \langle w, v_k \rangle 
+		\\ &= \alpha_k - \alpha_k = 0 \quad \text{for all }k=1, ..., q.
+	\label{eq:orthogonal_component}
+	\end{aligned}
+	\end{equation}
+	Therefore, $\overset{*}{u}$ is orthogonal to the span of $S$, and must be orthogonal to $w$:
+	\begin{equation} \begin{aligned}
+		\langle \overset{*}{u}, w \rangle &= \sum_{k=1}^q \overline{\alpha_k} \langle \overset{*}{u}, v_k \rangle \quad \text{by \eqref{eq:inner_product_expansion}}
+		\\&= \sum_{k=1}^q \overline{\alpha_k} \cdot 0 = 0. \quad \text{by \eqref{eq:orthogonal_component}}
+		\\ \langle w, \overset{*}{u} \rangle &= 0 \quad \text{by the same construction.}
+	\end{aligned}
+	\label{eq:orthogonal_u_component}
+	\end{equation}
+	We know that $S \subset \mcV$, so $\mathrm{span}(S) \subset \mcV$.
+	If $q = \dim(\mathrm{span}(S)) < \dim(\mcV)$,
+	which is absolutely true when $\mcV$ is not finite-dimensional,
+	then choosing an appropriate $u$:
+	\begin{equation} \begin{aligned}
+	\mathrm{span}(S) \subsetneq \mcV &\implies \exists \, u \in \mcV \setminus \mathrm{span}(S)
+	\\ &\implies u \neq \sum_{k=1}^q \beta_k v_k \quad \text{for any choice of } \beta_1, ..., \beta_q
+	\\ &\implies u \neq \sum_{k=1}^q \alpha_k v_k \quad \text{for } \alpha_k = \langle u, v_k \rangle
+	\\ &\implies \overset{*}{u} = u - \sum_{k=1}^q \alpha_k v_k \neq 0.
+	\end{aligned}
+	\label{eq:nonzero_component}
+	\end{equation}
+	We have what we need to prove our target:
+	\begin{equation}
+	\begin{aligned}
+		\|u\|^2 &= \langle u, u \rangle \quad \text{by \eqref{eq:norm_induced}} 
+		\\ &= \langle \overset{*}{u} + w, \overset{*}{u} + w \rangle
+		\\ &= \langle \overset{*}{u}, \overset{*}{u} \rangle + \langle w, w \rangle + \langle \overset{*}{u},w \rangle + \langle w, \overset{*}{u} \rangle \quad \text{by \eqref{eq:inner_product_expansion}}
+		\\ &= \|\overset{*}{u}\|^2 + \|w\|^2 + \langle \overset{*}{u},w \rangle + \langle w, \overset{*}{u} \rangle \quad \text{by \eqref{eq:norm_induced}}
+		\\ &= \|\overset{*}{u}\|^2 + \|w\|^2 + 0 + 0 \quad \text{by \eqref{eq:orthogonal_u_component}}
+		\\ &= \|\overset{*}{u}\|^2 + \|w\|^2
+		\\ &= \|\overset{*}{u}\|^2 + \sum_{k=1}^q |\alpha_k|^2 \quad \text{by \eqref{eq:norm_expansion}}
+		\\ \|u\|^2 &\geq \sum_{k=1}^q |\alpha_k|^2 \quad \text{by \eqref{eq:nonzero_component}}
+	\end{aligned}
+	\end{equation}	
+\end{proof}
+\end{enumerate}
+\end{solution}
+
+\question Consider the inner product space $\mcV = C[-1,1]$ defined over $\mathbb{R}$ and endowed with the inner product
+$$ 
+\langle f,g \rangle_2 := \int_{-1}^1 f(x) g(x) \ dx
+$$
+for every $f, g \in \mcV$. Let $S = \{1, x, x^2\} \subset \mcV$.
+
+\begin{parts}
+\part[3] Show that $S$ is not an orthogonal set with respect to this inner product.
+\part[7] Use the Gram-Schmidt algorithm to construct an orthonormal basis for $\mathrm{span}(S)$.
+
+\underline{\emph{Remark:}} You are constructing the first three terms of a basis known as the \emph{orthonormal Legendre Polynomials}, which is generated by using $S =  \{ x^n : n \in \mathbb{N}_0 \}$ and continuing this process. 
+\end{parts}
+
+\begin{solution}
+	\begin{enumerate}[label=\alph*)]
+	\item 
+	$$
+		\langle 1, x^2 \rangle_2 = \int_{-1}^1 1 \cdot x^2 \ dx = \int_{-1}^1 x^2 \ dx = \frac{2}{3} \neq 0
+	$$
+	Since $\langle 1, x^2 \rangle_2 \neq 0$, $1$ and $x^2$ are not orthogonal.
+	\item	
+	\textbf{Step 1.} Normalize $v_1 = 1$.
+	$$
+		e_1 = \frac{1}{\sqrt{\langle 1, 1 \rangle_2}} = \frac{1}{\sqrt{2}}.
+	$$
+	\textbf{Step 2.} Orthogonalize and normalize $v_2 = x$.
+	\begin{equation} \begin{aligned}
+		u_2 &= v_2 - \langle v_2, e_1 \rangle_2 e_1
+		\\ &= x - \langle x, \frac{1}{\sqrt{2}} \rangle_2 \frac{1}{\sqrt{2}}
+		\\ &= x - \frac{1}{\sqrt{2}} \int_{-1}^1 x \cdot \frac{1}{\sqrt{2}} \ dx
+		\\ &= x - 0
+		\\ &= x
+		\\ e_2 &= \frac{u_2}{\sqrt{\langle u_2, u_2 \rangle_2}} = \frac{x}{\sqrt{\int_{-1}^1 x^2 \ dx}} = \frac{x}{\sqrt{2/3}} = \sqrt{\frac{3}{2}} x
+	\end{aligned} \end{equation}
+	\textbf{Step 3.} Orthogonalize and normalize $v_3 = x^2$.
+	\begin{equation} \begin{aligned}
+		u_3 &= v_3 - \langle v_3, e_1 \rangle_2 e_1 - \langle v_3, e_2 \rangle_2 e_2
+		\\ &\quad \because \langle v_3, e_1 \rangle_2 = \int_{-1}^1 x^2 \cdot \frac{1}{\sqrt{2}} \ dx = \frac{\sqrt{2}}{3}
+		\\ &\quad \because \langle v_3, e_2 \rangle_2 = \int_{-1}^1 x^2 \cdot \sqrt{\frac{3}{2}} x \ dx = \sqrt{\frac{3}{2}} \int_{-1}^1 x^3 \ dx = 0
+		\\ u_3 &= x^2 - \frac{\sqrt{2}}{3} \cdot \frac{1}{\sqrt{2}} = x^2 - \frac{1}{3}
+		\\ e_3 &= \frac{u_3}{\sqrt{\langle u_3, u_3 \rangle_2}}
+		\\ &\quad \because \langle u_3, u_3 \rangle_2 = \int_{-1}^1 \left(x^2 - \frac{1}{3}\right)^2 \ dx
+		\\ &\quad \quad = \int_{-1}^1 \left(x^4 - \frac{2}{3}x^2 + \frac{1}{9}\right) \ dx
+		\\ &\quad \quad = \left[\frac{x^5}{5} - \frac{2}{3} \cdot \frac{x^3}{3} + \frac{1}{9}x \right]_{-1}^1
+		\\ &\quad \quad = \left(\frac{1}{5} - \frac{2}{9} + \frac{1}{9}\right) - \left(-\frac{1}{5} + \frac{2}{9} - \frac{1}{9}\right)
+		\\ &\quad \quad = \frac{2}{5} - \frac{4}{9} + \frac{2}{9} = \frac{8}{45}
+		\\ e_3 &= \frac{u_3}{\sqrt{8/45}} = \sqrt{\frac{45}{8}} \left(x^2 - \frac{1}{3}\right)
+	\end{aligned} \end{equation}
+	Therefore $\{e_1, e_2, e_3\}$ is an orthonormal basis for the subspace spanned by $\{1, x, x^2\}$.
+	\end{enumerate}
+\end{solution}
+
+\question[6] Let $p,q \in \mathbb{N}$ and $A \in \mathbb{R}^{p \times q}$ be given. Prove that $$\mathrm{rank}(A^TA) = \mathrm{rank}(A).$$
+\emph{Hint: First show that $\mathrm{Nul}(A^TA) = \mathrm{Nul}(A)$ and use the rank-nullity theorem.}
+
+\begin{solution}
+\begin{proof}
+First, show that $\mathrm{Nul}(A^TA) = \mathrm{Nul}(A)$.
+\begin{itemize}
+	\item $x \in \mathrm{Nul}(A) \implies A x = 0 \implies A^T A x = A^T 0 = 0 \implies x \in \mathrm{Nul}(A^TA)$. \label{eq:null1}
+	\item $x \in \mathrm{Nul}(A^TA) \implies A^T A x = 0 \implies x^T A^T A x = 0 \implies (A x)^T (A x) = 0 \implies \|Ax\|_2^2 = 0 \implies Ax = 0 \implies x \in \mathrm{Nul}(A)$. \label{eq:null2}
+\end{itemize}
+Taken together, these show that $x \in \mathrm{Nul}(A) \iff x \in \mathrm{Nul}(A^TA)$, i.e., $\mathrm{Nul}(A^TA) = \mathrm{Nul}(A)$.
+The rank-nullity theorem states that for any matrix $B \in \mathbb{R}^{m \times n}$,
+\[
+\mathrm{rank}(B) + \dim(\mathrm{Nul}(B)) = n,
+\]
+where $n$ is the number of columns of $B$, i.e., the domain of $B$ is $\mathbb{R}^n$.
+The domain of $A$ and $A^TA$ are both $\mathbb{R}^q$, so by the rank-nullity theorem, we have
+\[
+\mathrm{rank}(A^TA) + \dim(\mathrm{Nul}(A^TA)) = q
+\]
+and
+\[
+\mathrm{rank}(A) + \dim(\mathrm{Nul}(A)) = q.
+\]
+Since $\mathrm{Nul}(A^TA) = \mathrm{Nul}(A)$, it follows that 
+\[
+\mathrm{rank}(A^TA) = \mathrm{rank}(A) = q - \dim(\mathrm{Nul}(A)).
+\]
+\end{proof}
+\end{solution}
+
+\question For each of the following, $\mcV,\cW$ and a linear operator $T: \mcV \to \cW$ are given. Describe the kernel and range of $T$. If $T$ is invertible, describe $T^{-1}$. If $T$ is not invertible, explain why. {\em You do not need to prove $T$ is linear.}
+
+\begin{parts}
+	\part[4] $\mcV = \cW = \mathbb{P}^n$, the vector space of polynomials of degree less than or equal to $n$ for $n\geq 1$. 
+	\begin{equation*}
+		T(p(x)) = \frac{d}{dx}\left[p(x)\right]
+	\end{equation*}
+	
+	\part[4] $\mcV = \cW = \ell_2(\RR)$. If $x = (x_1,x_2,\ldots )$ then $T(x)\in \ell_2(\RR)$ is defined as
+	\begin{equation*}
+		T(x) = (x_1 - x_2, x_2 - x_3, x_3 - x_4,\ldots )
+	\end{equation*}
+	
+	\part[4] $\mcV = \cW = \RR^2$, and $T$ rotates vectors by $\theta$ radians clockwise. That is, $T(v)$ is a vector with the same magnitude as $v$, but its direction has been rotated $\theta$ radians clockwise.
+
+\end{parts}
+
+\begin{solution}
+\begin{enumerate}[label=\alph*)]
+	\item \begin{itemize}
+	\item Kernel: $\mathrm{span}\{1\}$, i.e., $\mathbb{P}^0$ or all constant functions, since a function's derivative is $0$ if and only if it is a constant function.
+	\item Range: $\mathbb{P}^{n-1}$, since the derivative of a polynomial of degree $n$ is a polynomial of degree at most $n-1$.
+	In other words, $\frac{d}{dx} x^k \in \mathrm{span}\{x^{k-1}\}$ for all $k \neq 0$.
+	\item Invertibility: For $T$ to be invertible between $\mcV = \mathbb{P}^n$ and $\cW = \mathbb{P}^{n}$, 
+	it must be bijective between these spaces. 
+	However, $T$ is not surjective because the range of $T$ is $\mathbb{P}^{n-1}$, which is strictly smaller than $\mathbb{P}^n$.
+	Moreover, $T$ is not injective because different polynomials can have the same derivative.
+	Therefore, $T$ is not invertible.
+	\end{itemize}
+	\item \begin{itemize}
+	\item Kernel: Suppose that $T(x) = 0$. 
+	Then $x_1 = x_2 = x_3 = \cdots = c$ for some constant $c$, 
+	so the kernel is $\{0\}$ because the only sequence in $\ell_2(\RR)$ 
+	that satisfies this condition is the zero sequence.
+	\item Range: Suppose that the sequence $y = (y_1, y_2, \ldots)$ is in the range of $T$.
+	 Then there exists a sequence $x = (x_1, x_2, \ldots) \in \ell_2(\RR)$ such that $y = T(x)$, i.e.,
+	 \[
+	 y_1 + y_2 + y_3 + \cdots = (x_1-x_2) + (x_2-x_3) + (x_3 - x_4) + \cdots = x_1
+	 \]
+	 or more generally,
+	 \[
+	 x_q = \sum_{k=q}^\infty y_k.
+	 \]
+	 If the series $\sum_{k=1}^\infty y_k$ converges, i.e. $y \in \ell_1(\RR)$ or $y$ is a summable sequence,
+	 then $x_q$ is well-defined for all $q$.
+	 This does not gurantee that $x \in \ell_2(\RR)$.
+	 So we play devil's advocate and attempt to find a sequence in $\ell_1(\RR)$ whose corresponding $x$ is not in $\ell_2(\RR)$.
+	 This is just so when $y = (1, \frac{1}{\sqrt{8}}, \frac{1}{\sqrt{27}}, \ldots , \frac{1}{k^{3/2}}, \ldots)$:
+	 \[
+	 x_q = \sum_{k=q}^\infty \frac{1}{k^{3/2}}.
+	 \]
+	 While $\sum_{k=1}^\infty \frac{1}{k^{3/2}}$ converges, 
+	 i.e., $x_q$ is finite for all $q$, 
+	 we examine whether $x \in \ell_2(\RR)$.
+	 Begin by bounding $x_q$ from below using an integral:
+	 \begin{equation} \begin{aligned}
+	 x_q &= \sum_{k=q}^\infty \frac{1}{k^{3/2}} \ge \int_{q}^\infty \frac{1}{t^{3/2}} \, dt = \left[ -2 t^{-1/2} \right]_{q}^\infty = \frac{2}{\sqrt{q}}.
+	\\ \therefore \sum_{q=1}^\infty x_q^2 &\ge \sum_{q=1}^\infty \frac{4}{q} = 4 \sum_{q=1}^\infty \frac{1}{q} = \infty
+	\\ \therefore x &\notin \ell_2(\RR).
+	\end{aligned} \end{equation}
+	Therefore, $\mathrm{range}(T) \subsetneq \ell_1(\RR)$.
+	Exactly defining $\mathrm{range}(T)$ with what we know so far is not trivial.
+	At best, we can write:
+	\[
+	\mathrm{range}(T) = \left\{ y \in \ell_1(\RR): \sum_{k=1}^\infty \left( \sum_{q=k}^\infty x_q^2 \right) < \infty \right\}
+	\]
+	Based on the example $\{ \frac{1}{k^{3/2}} \}_{k=1}^\infty$ being just outside $\mathrm{range}(T)$, 
+	we can conjecture that $\mathrm{range}(T)$ consists of those sequences that converge faster than $\frac{1}{k^{3/2}}$.
+	If $\ell_p$ spaces represented equivalence classes of sequence decay,
+	this would imply that
+	\[
+	\mathrm{range}(T) \overset{\textbf{c}}{=} \ell_{2/3}(\RR).
+	\]
+	\item Invertibility: Since $\mathrm{range}(T) \subsetneq \ell_2(\RR) = \cW$, $T$ is not surjective and therefore cannot be invertible.
+	In other words, our construction of $x$ from a given $y \in \ell_2(\RR)$ does not always yield an $x \in \ell_2(\RR)$.
+	
+	\end{itemize}
+	\item \begin{itemize}
+	\item Kernel: $T(v)$ is a vector with the same magnitude as $v$.
+	Therefore, if $\|T(v)\| = 0$, then $\|v\| = 0$, implying $v = 0$. Hence, $\ker(T) = \{0\}$.
+	\item Range: Since every vector in $\RR^2$ can be obtained by rotating some vector in $\RR^2$, the range of $T$ is all of $\RR^2$, i.e., $\mathrm{range}(T) = \RR^2$.
+	\item Invertibility: $T$ is invertible:
+	\[
+		T^{-1} = 
+		\begin{bmatrix}
+			\cos\theta & \sin\theta \\
+			-\sin\theta & \cos\theta
+		\end{bmatrix}
+	\]
+	Or equivalently, $T^{-1}$ is the rotation by $-\theta$.
+	\end{itemize}
+\end{enumerate}
+\end{solution}
+
+\end{questions}
+
+\end{document}

@@ -1,0 +1,64 @@
+\documentclass[addpoints,12pt,answers]{exam}
+\usepackage{amsmath, amsthm, amssymb}
+\usepackage{accents}
+\usepackage[margin=1in]{geometry}  % set the margins to 1in on all sides
+\usepackage{color}
+\usepackage{xspace}
+\input{../bmacros}
+\newcommand{\mybox}[1]{\fbox{\parbox[h]{0.9\linewidth}{#1}}}
+\pagestyle{empty}
+
+\begin{document}
+
+\noindent
+{Math 500 \hfill Homework Assignment 2 Fall 2026}
+%\vskip 0.1truein
+\bigskip
+\begin{quote}\emph{This is your second HW assignment. It is due {\bf Tuesday, September 29th, at 11:59pm}. As always, you are welcome to discuss homework questions with your classmates, your instructor, or an AI system. However, the work you submit must ultimately be your own. In evaluating whether your work is your own, you might ask yourself the following questions:}
+\begin{enumerate}
+	\item {\em Did I write my answer myself?}
+	
+	\item {\em Do I understand my answer, and could I explain it?}
+\end{enumerate}
+\emph{If the answer to both is ``Yes'', then you are good!
+} \\
+\end{quote}
+\hrulefill
+\vskip 0.1truein
+
+\begin{questions}
+
+    \question[5] A subset $\mathcal{B}$ of a vector space $\mcV$ is \textbf{convex} if for any $u,v \in \mathcal{B}$, and all $\alpha \in [0,1]$
+\begin{equation}
+	 \alpha u + (1-\alpha)v \in \mathcal{B}.
+\end{equation}
+Show that for any normed space $\mcV$, the closed unit ball $\mathcal{B}$ (defined below) is convex.
+$$\mathcal{B} = \{ v \in \mcV  : \| v \| \leq 1 \}$$
+
+\question[5] Show that the function $\|\cdot\|_{1/2} : \mathbb{R}^2 \to \mathbb{R}$ defined by
+$$\|v\|_{1/2} = \left ( \sqrt{\vert v_1 \vert} + \sqrt{\vert v_2 \vert} \right )^2$$
+is {\bf not} a norm on $\mathbb{R}^2$. {\em Sometimes this is called the $p$-quasinorm with $p=1/2$}.
+
+
+\question[6] Let $\|\cdot\|_p$ denote the $p$-norm on $\RR^{m}$ while $\|\cdot\|_q$ denotes the $q$ norm on $\RR^{n}$. Show that the function $\|\cdot\|_{p\to q}: \RR^{n\times m} \to \RR$ is indeed a norm on $\RR^{m\times n}$, where:
+\begin{equation}
+	\|A\|_{p\to q} = \max_{v \in \RR^m:\ v \neq 0}\frac{\|Av\|_q}{\|v\|_p}.
+\end{equation}
+{\em (Hint: You will need to use the following property, true for any vector space $\mcV$ and any $f,g: \mcV \to \RR$:
+\begin{equation}
+	\max_{v \in \RR^{m}: v \neq 0 }\left[ f(v) + g(v)\right] \leq \max_{v \in \RR^{m}: v \neq 0 }\left[ f(v)\right] + \max_{v \in \RR^{m}: v \neq 0 }\left[g(v)\right].
+\end{equation}
+You do not need to prove this.)}
+
+\question[6] Let $A$ be a real, symmetric $p \times p$ matrix satisfying
+$x^T A x > 0$ for every $x \in \mathbb{R}^p \setminus \{0\}$.  Prove that the function $$\langle x,y \rangle_A := x^T A y$$ 
+defined for any $x,y \in \mathbb{R}^p$ is an inner product on $\mathbb{R}^p$.
+
+
+\question[4] Let $\{v_n\}_{n=1}^\infty$ be a sequence of vectors in a Hilbert space $\mcV$ with 
+$$\| v_n \| \to \| v \| \quad \mathrm{and} \quad \langle v_n, v \rangle \to \| v \|^2.$$ 
+Show that $v_n$ converges to $v$ in $\mcV$.
+
+\end{questions}
+
+\end{document}

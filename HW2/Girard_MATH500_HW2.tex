@@ -1,0 +1,248 @@
+\documentclass[addpoints,12pt,answers]{exam}
+\usepackage{amsmath, amsthm, amssymb}
+\usepackage{accents}
+\usepackage[margin=1in]{geometry}  % set the margins to 1in on all sides
+\usepackage{color}
+\usepackage{xspace}
+%Author wrote it needing bmacros, I changed it to work with a different location of the file relative to this .tex file.
+\input{../bmacros}
+\newcommand{\mybox}[1]{\fbox{\parbox[h]{0.9\linewidth}{#1}}}
+\pagestyle{empty}
+
+\definecolor{coloradoRed}{rgb}{0.80,0.27,0.16}
+\renewcommand{\solutiontitle}{\noindent\textcolor{coloradoRed}{\textbf{Answer:}}\par\noindent}
+\usepackage{enumitem}
+\usepackage{bbm}
+\usepackage{bbold}
+\pagestyle{empty}
+
+\begin{document}
+
+\begin{flushleft}
+
+\textbf{Department of Applied Mathematics and Statistics}
+
+\textbf{COLORADO SCHOOL OF MINES}\\
+
+
+MATH $500$: Linear Vector Spaces \\
+Charles Girard
+\end{flushleft}
+
+\begin{center}
+{\bf Homework 02} \\
+{\bf Due Tuesday, September 29, 2026} \\
+\end{center}
+
+\noindent
+
+
+\hrulefill
+\vskip 0.1truein
+
+\begin{questions}
+
+    \question[5] A subset $\mathcal{B}$ of a vector space $\mcV$ is \textbf{convex} if for any $u,v \in \mathcal{B}$, and all $\alpha \in [0,1]$
+\begin{equation}
+	 \alpha u + (1-\alpha)v \in \mathcal{B}.
+\end{equation}
+Show that for any normed space $\mcV$, the closed unit ball $\mathcal{B}$ (defined below) is convex.
+$$\mathcal{B} = \{ v \in \mcV  : \| v \| \leq 1 \}$$
+
+\begin{solution}
+\begin{proof}
+Recall the properties of a norm:
+\begin{enumerate}[label=(\roman*)]
+	\item $\|v\| \geq 0; \quad \|v\| = 0 \iff v = 0$.
+	\item $\|\alpha v\| = |\alpha| \|v\|$ for all $\alpha \in \mathbb{R}$.
+	\item $\|u + v\| \leq \|u\| + \|v\|$.
+\end{enumerate}
+
+Utilizing these gives us a very nice one-line proof:
+
+\[
+\|\alpha u + (1-\alpha)v\| \underset{\text{(iii)}}{\leq} \|\alpha u\| + \|(1-\alpha)v\| \underset{\text{(ii)}}{=} |\alpha| \|u\| + |1-\alpha| \|v\| \underset{\underset{\alpha \in [0,1]}{u,v \in \mathcal{B}}}{\leq} \alpha + (1-\alpha) = 1.
+\]
+
+\end{proof}
+\end{solution}
+
+\question[5] Show that the function $\|\cdot\|_{1/2} : \mathbb{R}^2 \to \mathbb{R}$ defined by
+$$\|v\|_{1/2} = \left ( \sqrt{\vert v_1 \vert} + \sqrt{\vert v_2 \vert} \right )^2$$
+is {\bf not} a norm on $\mathbb{R}^2$. {\em Sometimes this is called the $p$-quasinorm with $p=1/2$}.
+
+\begin{solution}
+\begin{proof}
+ Let $u = \begin{bmatrix}
+ 1 \\
+ 0
+ \end{bmatrix}, \, v = \begin{bmatrix}
+ 0 \\
+ 1
+ \end{bmatrix},\, w = \frac{1}{2}u + \frac{1}{2}v. $
+ 
+Once we show that $u \in \mathcal{B}_{\|\cdot\|_{1/2}}, \, v \in \mathcal{B}_{\|\cdot\|_{1/2}}, \, \text{and } w \notin \mathcal{B}_{\|\cdot\|_{1/2}}$, we will have demonstrated that the unit ball is not convex, and thus $\|\cdot\|_{1/2}$ is not a norm by the contrapositive of Question 1.
+
+$$
+\begin{aligned}
+\|u\|_{1/2} &= \left(\sqrt{1} + \sqrt{0}\right)^2 = 1, \quad \|v\|_{1/2} = \left(\sqrt{0} + \sqrt{1}\right)^2 = 1, \\
+\|w\|_{1/2} &= \left(\sqrt{\frac{1}{2}} + \sqrt{\frac{1}{2}}\right)^2 = \left(\frac{1}{\sqrt{2}} + \frac{1}{\sqrt{2}}\right)^2 = 2 > 1.
+\end{aligned}
+$$
+
+\end{proof}
+\end{solution}
+
+\question[6] Let $\|\cdot\|_p$ denote the $p$-norm on $\RR^{m}$ while $\|\cdot\|_q$ denotes the $q$ norm on $\RR^{n}$. Show that the function $\|\cdot\|_{p\to q}: \RR^{n\times m} \to \RR$ is indeed a norm on $\RR^{m\times n}$, where:
+\begin{equation}
+	\|A\|_{p\to q} = \max_{v \in \RR^m:\ v \neq 0}\frac{\|Av\|_q}{\|v\|_p}.
+\end{equation}
+{\em (Hint: You will need to use the following property, true for any vector space $\mcV$ and any $f,g: \mcV \to \RR$:
+\begin{equation}
+	\max_{v \in \RR^{m}: v \neq 0 }\left[ f(v) + g(v)\right] \leq \max_{v \in \RR^{m}: v \neq 0 }\left[ f(v)\right] + \max_{v \in \RR^{m}: v \neq 0 }\left[g(v)\right].
+\end{equation}
+You do not need to prove this.)}
+
+\begin{solution}
+\begin{proof}
+\begin{enumerate}[label=(\roman*)]
+\item Show positive definiteness: $$
+\begin{aligned}
+&\|Av\|_q \geq 0 \text { for all } v \in \mathbb{R}^m, \, \|v\|_p \geq 0 \text{ for all } v \in \mathbb{R}^m \implies \|A\|_{p \to q} \geq 0, \\
+&A = \mathbf{0} \iff Av = \mathbb{0} \text{ for all } v \in \mathbb{R}^m \iff \|Av\|_q = 0 \text{ for all } v \in \mathbb{R}^m \iff \dots \\
+&\dots \iff \|A\|_{p \to q} = 0.
+\end{aligned}
+$$
+\item Show homogeneity. For any scalar $\alpha$, we have
+$$
+\begin{aligned}
+&\|\alpha A\|_{p \to q} = \max_{v \in \mathbb{R}^m:\ v \neq \mathbb{0}} \frac{\|\alpha A v\|_q}{\|v\|_p} \\
+&= |\alpha| \max_{v \in \mathbb{R}^m:\ v \neq \mathbb{0}} \frac{\|A v\|_q}{\|v\|_p} \quad \text{(by homogeneity of $\|\cdot\|_q$)}\\
+&= |\alpha| \|A\|_{p \to q}
+\end{aligned}
+$$
+\item Show the triangle inequality. For any matrices $A$ and $B$, we have
+$$
+\begin{aligned}
+&\|A+B\|_{p \to q} = \max_{v \in \mathbb{R}^m:\ v \neq \mathbb{0}} \frac{\|(A+B)v\|_q}{\|v\|_p} \\
+&\leq \max_{v \in \mathbb{R}^m:\ v \neq \mathbb{0}} \frac{\|Av\|_q + \|Bv\|_q}{\|v\|_p} \quad \text{(by the triangle inequality for $\|\cdot\|_q$)}.
+\end{aligned}
+$$
+To use the given property, let 
+$$
+f(v) = \frac{\|Av\|_q}{\|v\|_p}, \quad g(v) = \frac{\|Bv\|_q}{\|v\|_p}.
+$$
+Then we have
+$$
+\begin{aligned}
+&\max_{v \in \mathbb{R}^m: \ v \neq \mathbb{0}} \frac{\|Av\|_q + \|Bv\|_q}{\|v\|_p} \leq \max_{v \in \mathbb{R}^m: \ v \neq \mathbb{0}} \frac{\|Av\|_q}{\|v\|_p} + \max_{v \in \mathbb{R}^m: \ v \neq \mathbb{0}} \frac{\|Bv\|_q}{\|v\|_p} \\
+&= \|A\|_{p \to q} + \|B\|_{p \to q}.
+\end{aligned}
+$$
+\end{enumerate}
+\end{proof}
+\end{solution}
+
+\question[6] Let $A$ be a real, symmetric $p \times p$ matrix satisfying
+$x^T A x > 0$ for every $x \in \mathbb{R}^p \setminus \{0\}$.  Prove that the function $$\langle x,y \rangle_A := x^T A y$$ 
+defined for any $x,y \in \mathbb{R}^p$ is an inner product on $\mathbb{R}^p$.
+
+\begin{solution}
+\begin{proof}
+	Recall the three properties an inner product must satisfy:
+	\begin{enumerate}[label=(\roman*)]
+	\item $\langle x,x\rangle \geq 0,\, \langle x,x \rangle = 0 \iff x = \mathbb{0}$ for all $x \in \mathbb{K}^p$:
+
+		For all $x \in \mathbb{K}^p, x \neq \mathbb{0}$, we have $\langle x,x \rangle_A = x^T A x > 0$ by the given property of $A$.
+		When $x = \mathbb{0}$, we have $\langle x,x \rangle_A = \mathbb{0}^T A \mathbb{0} = 0$. Therefore, (i) holds.
+	\item $\langle x,y \rangle = \overline{\langle y,x \rangle}$ for all $x,y \in \mathbb{K}^p$:
+	
+		Note that when $\mathbb{K} = \mathbb{R}$, we have $\overline{\langle y,x \rangle_A} = \langle y,x \rangle_A$ because the conjugate of a real number is itself. 
+		Since $\langle x,y \rangle_A$ is a scalar we can write
+		\[
+		\langle x,y \rangle_A = \langle x,y \rangle_A^T = \left(x^T A y\right)^T
+		\]
+		And since $A$ is symmetric and by $(AB)^T = B^TA^T$, we can write
+		\[
+		\left( x^TAy \right)^T = (Ay)^T (x^T)^T = y^T A^T x = y^T A x
+		\]
+		Therefore,
+		\[
+		\langle x,y \rangle_A = \langle x,y \rangle_A^T = y^T A x = \langle y,x \rangle_A = \overline{\langle y,x \rangle_A}.
+		\]
+	\item $\langle \alpha x + \beta y , z \rangle = \alpha \langle x,z \rangle + \beta \langle y,z \rangle$ for all $\alpha, \beta \in \mathbb{K}, x,y,z \in \mathbb{K}^p$:
+
+		\[
+		\langle \alpha x + \beta y, z \rangle_A = \left(\alpha x + \beta y\right)^T A z = \alpha x^T A z + \beta y^T A z = \alpha \langle x,z \rangle_A + \beta \langle y,z \rangle_A.
+		\]
+	\end{enumerate}
+\end{proof}
+\end{solution}
+
+\question[4] Let $\{v_n\}_{n=1}^\infty$ be a sequence of vectors in a Hilbert space $\mcV$ with 
+$$\| v_n \| \to \| v \| \quad \mathrm{and} \quad \langle v_n, v \rangle \to \| v \|^2.$$ 
+Show that $v_n$ converges to $v$ in $\mcV$.
+
+\begin{solution} \begin{proof}
+	We wish to show that given an arbitrary $\epsilon \ll 1$, we can choose $N \in \mathbb{N}$ such that when $n \geq N$:
+	\[
+		\|v_n-v\| \leq \epsilon
+	\]
+
+	To confirm this bound, we need to manipulate the left term:
+
+	\[
+	\begin{aligned}
+	&\|v_n - v\| = \sqrt{\langle v_n - v, v_n - v \rangle} \\
+	&= \sqrt{\langle v_n, v_n - v \rangle - \langle v, v_n - v \rangle} \\
+	&= \sqrt{\langle v_n, v_n \rangle - \langle v_n, v \rangle - \langle v, v_n \rangle + \langle v, v \rangle} \\
+	&= \sqrt{\|v_n\|^2 + \|v\|^2 - 2\langle v_n, v \rangle}
+	\end{aligned} \tag{1}\label{eq: bound}
+	\]
+
+	Now, use the given condition that $\|v_n\| \to \|v\|$.
+
+	That condition can be restated that for an arbitrary $\epsilon_1 \ll 1$, there exists $N_1 \in \mathbb{N}$ such that for all $n \geq N_1$:
+
+	\begin{align}
+	&\lvert \|v_n\| - \|v\| \rvert \leq \epsilon_1, \\
+	&\|v_n\| = \|v\| + \alpha, \\
+	&\|v_n\|^2 = \|v\|^2 + 2\alpha\|v\| + \alpha^2 \tag{2}\label{eq:vn_squared}
+	\end{align}
+
+	for some $\lvert \alpha \rvert \leq \epsilon_1$. Next, use the given condition that $\langle v_n, v \rangle \to \|v\|^2$.
+
+	That condition can be restated that for an arbitrary $\epsilon_2 \ll 1$, there exists $N_2 \in \mathbb{N}$ such that for all $n \geq N_2$:
+	\begin{align}
+	&\lvert \langle v_n, v \rangle - \|v\|^2 \rvert \leq \epsilon_2, \\
+	&\langle v_n, v \rangle = \|v\|^2 + \beta, \tag{3}\label{eq:vn_v}
+	\end{align}
+	
+	for some $\lvert \beta \rvert \leq \epsilon_2$. Now, combine the results from \eqref{eq: bound}, \eqref{eq:vn_squared}, and \eqref{eq:vn_v}:
+
+	\begin{align}
+	&\|v_n - v\| = \sqrt{\|v_n\|^2 + \|v\|^2 - 2\langle v_n, v \rangle} \\
+	&= \sqrt{\|v\|^2 + 2\alpha\|v\| + \alpha^2 + \|v\|^2 - 2(\|v\|^2 + \beta)} \\
+	&= \sqrt{\alpha^2 + 2\alpha\|v\| - 2\beta}. \tag{4}\label{eq:vn_minus_v} \\
+	\end{align}
+
+	We use absolute values to assume the worst-case for the signs of $\alpha, \beta$ to maximize \eqref{eq:vn_minus_v}:
+
+	\begin{align}
+	&\|v_n - v\| \leq \sqrt{\alpha^2 + 2|\alpha|\|v\| + 2|\beta|} \\
+	&\leq \sqrt{\epsilon_1^2 + 2\epsilon_1\|v\| + 2\epsilon_2}.
+	\end{align}
+
+	Now simply choose $\epsilon_1$ and $\epsilon_2$ such that 
+	\[
+	\sqrt{\epsilon_1^2 + 2\epsilon_1\|v\| + 2\epsilon_2} \leq \epsilon.
+	\]
+
+	Then for $n \geq \max(N_1, N_2)$, we have $\|v_n - v\| \leq \epsilon$, which completes the proof.
+
+\end{proof}
+\end{solution}
+
+\end{questions}
+
+\end{document}

@@ -1,10 +1,10 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.8.19)  2 SEP 2026 13:33
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.8.19)  9 SEP 2026 12:30
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
  %&-line parsing enabled.
-**c:/Users/cjgir/Documents/Work/26F/Linear_Vector_Spaces/HW1/Girard_MATH500_HW1.tex
-(c:/Users/cjgir/Documents/Work/26F/Linear_Vector_Spaces/HW1/Girard_MATH500_HW1.tex
+**c:/Users/cjgir/Documents/Work/MS_Semesters/26F/Linear_Vector_Spaces/HW1/Girard_MATH500_HW1.tex
+(c:/Users/cjgir/Documents/Work/MS_Semesters/26F/Linear_Vector_Spaces/HW1/Girard_MATH500_HW1.tex
 LaTeX2e <2025-11-01>
 L3 programming layer <2025-12-24>
 (C:\Users\cjgir\AppData\Local\Programs\MiKTeX\tex/latex/exam\exam.cls
@@ -741,12 +741,12 @@ Package rerunfilecheck Info: File `Girard_MATH500_HW1.out' has not changed.
  ) 
 Here is how much of TeX's memory you used:
  15345 strings out of 467871
- 237896 string characters out of 5418376
+ 238039 string characters out of 5418376
  693902 words of memory out of 5000000
  43915 multiletter control sequences out of 15000+600000
  650217 words of font info for 72 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 80i,14n,82p,614b,659s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 80i,14n,82p,627b,659s stack positions out of 10000i,1000n,20000p,200000b,200000s
  <C:\Users\cjgir\AppData\Local\MiKTeX\fonts/pk/ljfour/public/bbm/dpi600\bbm12.pk> <C:\Users\cjgir\AppData\Local\MiKTeX\fonts/pk/ljfour/public/bbold/dpi600\bbold12.pk><C:/Users/cjgir/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx12.pfb><C:/Users/cjgir/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmex10.pfb><C:/Users/cjgir/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi12.pfb><C:/Users/cjgir/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi6.pfb><C:/Users/cjgir/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi8.pfb><C:/Users/cjgir/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr12.pfb><C:/Users/cjgir/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr6.pfb><C:/Users/cjgir/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr8.pfb><C:/Users/cjgir/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmri12.pfb><C:/Users/cjgir/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy10.pfb><C:/Users/cjgir/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy8.pfb>
 Output written on Girard_MATH500_HW1.pdf (8 pages, 196946 bytes).
 PDF statistics:

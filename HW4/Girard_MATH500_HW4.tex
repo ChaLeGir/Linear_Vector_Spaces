@@ -1,0 +1,408 @@
+\documentclass[addpoints,12pt,answers]{exam}
+\usepackage{amsmath, amsthm, amssymb}
+\usepackage{accents}
+\usepackage[margin=1in]{geometry}  % set the margins to 1in on all sides
+\usepackage{color}
+\usepackage{xspace}
+\usepackage{xcolor}
+\input{../bmacros}
+\newcommand{\mybox}[1]{\fbox{\parbox[h]{0.9\linewidth}{#1}}}
+\pagestyle{empty}
+
+\usepackage[most]{tcolorbox}
+\definecolor{coloradoRed}{rgb}{0.80,0.27,0.16}
+\renewcommand{\solutiontitle}{\noindent\textcolor{coloradoRed}{\textbf{Answer:}}\par\noindent}
+\usepackage{enumitem}
+\usepackage{bbm}
+\usepackage{bbold}
+\pagestyle{empty}
+
+\begin{document}
+
+\begin{flushleft}
+
+\textbf{Department of Applied Mathematics and Statistics}
+
+\textbf{COLORADO SCHOOL OF MINES}\\
+
+
+MATH $500$: Linear Vector Spaces \\
+Charles Girard
+\end{flushleft}
+
+\begin{center}
+{\bf Homework 04} \\
+{\bf Due Friday, October 30, 2026} \\
+\end{center}
+
+\noindent
+
+
+\hrulefill
+\vskip 0.1truein
+
+\begin{questions}
+
+\question[5] Let $\mcV$ be a vector space with inner product $\langle\cdot,\cdot\rangle$. Suppose that $\{u_1,\ldots, u_p\}\subset\mcV$ is an orthonormal set. Show that this set is linearly independent.
+
+\begin{solution}\begin{proof}
+
+	Since $\{u_1, \cdots, u_p\}$ is orthonormal, we know that $\langle u_i, u_j \rangle = \delta_{jk}$ for all $i, j \in \{1, \cdots, p\}$.
+
+Suppose that $\{u_1, \cdots, u_p\}$ is also linearly dependent. This means that for some $n \in \{1, \cdots, p\}$, there exists a set of scalars $\{\alpha\}_i,\, i \in \{1,\cdots,p\}\backslash\{n\}$ such that
+
+$$
+u_n = \sum_{i \in \{1, \cdots, p\}\backslash\{n\}}\alpha_i u_i.
+$$
+
+Therefore,
+$$
+\langle u_n, u_n \rangle = 1 = \sum_{i \in \{1, \cdots, p\}\backslash\{n\}}\alpha_i \langle u_n, u_i \rangle = 0.
+$$
+
+By the $1=0$ contradiction, we conclude that the orthonormal set $\{u\}$ must be linearly independent.
+
+\end{proof}\end{solution}
+
+\question For all parts of this question, suppose $A\in \RR^{m\times n}$. 
+
+\begin{parts}
+
+\part[6] Show directly (i.e., without simply appealing to the fundamental theorem of linear algebra stated in class) that 
+\begin{equation}
+	\mathrm{Ker}(A) = \left(\mathrm{Range}(A^{\top})\right)^{\perp}
+\end{equation}
+
+\part[3] Let $\cU\subset \RR^q$ be a subspace. Show that $\left(\cU^\perp\right)^{\perp} = \cU$ ({\em the orthogonal complement of the orthogonal complement is the original subspace. Caution: This is not always true in infinite dimensions.})
+
+\part[3] Combine parts (a) and (b) to show that 
+\begin{equation}
+	\mathrm{Range}(A) = \left(\mathrm{Ker}(A^{\top})\right)^{\perp}
+\end{equation}
+
+\end{parts}
+
+\begin{solution}\begin{enumerate}[label=(\alph*)]
+\item \begin{proof} Definitions of kernel, range:
+	$$
+	\begin{aligned}
+	\text{For }A \in \mathbb{R}^{m \times n}: \quad A: \, \mathbb{R}^n &\to \mathbb{R}^m, \\
+	\text{ker}(A) &= \{x: Ax = 0\} \subseteq \mathbb{R}^n, \\
+	\text{range}(A) &= \{A^Ty\} \subseteq \mathbb{R}^n, \\
+	\left( \text{range}(A^T)\right)^\perp &= \left\{x: \, \langle x, A^T y \rangle = 0 \, \right\}. 
+	\end{aligned}
+	$$
+
+	$$ \begin{aligned}
+	x \in \left( \text{range}(A) \right)^\perp &\iff x^T A^T y = 0 \quad \forall y \in \mathbb{R}^m \\
+	&\iff y^T\left(Ax\right) = 0 \quad \forall y \in \mathbb{R}^m \\
+	&\iff Ax = 0 \\
+	&\iff x \in \text{ker}(A)
+	\end{aligned} $$
+	Therefore, $x$ is in the orthonormal projection of $A$ if and only if $x$ is in the kernel of $A$. So both of these sets contain the exact same vectors and so are equal.
+	\end{proof}
+\item \begin{proof} Properties of subspaces:
+	$$ \begin{aligned}
+	&0 \in \mathcal{U}, \\
+	&u,\, v \in \mathcal{U} \implies u+v \in \mathcal{U}, \\
+	&u \in \mathcal{U}, \, \alpha \in \mathbb{K} \implies \alpha u \in \mathcal{U}, \\
+	&u, \, v \in \mathcal{U}, \, \alpha, \, \beta \in \mathbb{K} \implies \alpha u + \beta v \in \mathcal{U}.
+	\end{aligned}$$
+
+	First, show that $\mathcal{U} \subseteq \left(\mathcal{U}^\perp\right)^\perp$:
+	$$\begin{aligned}
+	x \in \mathcal{U}, \, y \in \mathcal{U}^\perp &\implies \langle y, x \rangle = 0 \\
+	&\implies \langle x, y \rangle = 0 \\
+	&\implies x \in \left( \mathcal{U}^\perp\right)^\perp
+	\end{aligned}$$
+
+
+	Next, show that $ \left(\mathcal{U}^\perp\right)^\perp \subseteq \mathcal{U}$:
+	$$\begin{aligned}
+	x \in \left(\mathcal{U}^\perp\right)^\perp &\implies \langle x, y \rangle = 0, \quad \forall y \in \mathcal{U}^\perp
+	\\ &\implies \langle x_i, y \rangle + \langle x_o, y \rangle = 0, \quad \forall y \in \mathcal{U}^\perp, 
+	\end{aligned}$$
+	where $x_i \in \mathcal{U}$ and $x_o \in \mathcal{U}^\perp$, possible by the orthogonal decomposition theorem, since $\mathcal{U}$ is a closed subspace of a Hilbert space.
+	Continuing, we show that $x = x_i$. By $x \perp x_o$ and $x_i \perp x_o$,
+	$$ \begin{aligned}
+		\langle x, x_o \rangle &= \langle x_i + x_o , x_o \rangle = 0 \\
+		&= \langle x_i, x_o  \rangle + \|x_o\|^2 \\
+		&= \|x_0\|^2, \\
+		&\implies x_o = 0, \\
+		&\implies x = x_i, \\
+		&\implies x \in \mathcal{U}.
+	\end{aligned}$$
+	Therefore, $\left(\mathcal{U}^\perp\right)^\perp = \mathcal{U}$ when $\mathcal{U}$ is a subspace of a finite-dimensional vector space.
+\end{proof}
+	\item \begin{proof}
+	From (a) and taking the orthogonal compliment of both sides:
+	$$ \begin{aligned}
+	\text{ker}(A) &= \left(\text{range}(A^T)\right)^\perp \\
+	\left( \text{ker}(A)\right)^\perp &= \left[ \left(\text{range}(A^T)\right)^\perp \right] ^\perp.
+	\end{aligned}$$
+
+	Applying the result from (b) to the right side:
+
+	$$
+	\left( \text{ker}(A)\right)^\perp = \text{range}(A^T).
+	$$
+\end{proof}
+\end{enumerate}\end{solution}
+
+\question[10] Let $\mcV$ and $\cW$ be Hilbert spaces. Recall that if $T : \mcV \to \cW$ is a bounded linear operator it means that there exists a $C \geq 0$ such that
+\begin{equation*}
+\Vert T v \Vert_{\cW} \leq C \Vert v \Vert_{\mcV}, \quad \forall v \in \mcV.
+\end{equation*}
+Show that if $T$ is bounded and linear, then its adjoint $T^{\star}$ is also bounded and linear. {\em Note that you need to prove both properties for $T^{\star}$ independently.}
+
+\begin{solution}\begin{proof}
+	Definitin of an adjoint:
+
+$$\begin{aligned}
+\text{For } T: \mathcal{V} \to \mathcal{W}, \, T^*: \mathcal{W} \to \mathcal{V} \\
+\text{s.t. } \langle Tx, y \rangle = \langle x, T^*y \rangle \\
+\text{for all }x \in \mathcal{V}, \, y \in \mathcal{W}. 
+\end{aligned}$$
+
+Properties of a linear map:
+
+$$ \begin{aligned}
+T(u+v) = T(u)+T(v), \, \forall u,v \in \mathcal{V}  \\
+T(\alpha u) = \alpha T(u), \, \forall u \in \mathcal{V},\, \alpha \in \mathbb{K}.
+\end{aligned}$$
+
+Show first property of linearity. Letting $y = y_1 + y_2$ and using the definition of an adjoint:
+
+$$\begin{aligned}
+\langle x, T^*(y_1+y_2) \rangle &= \langle Tx, y_1+y_2 \rangle \\
+&= \langle Tx, y_1 \rangle + \langle Tx, y_2 \rangle\\
+&= \langle x, T^*y_1 \rangle + \langle x, T^*y_2 \rangle\\
+\langle x, T^*(y_1+y_2) \rangle &= \langle x, T^*y_1 + T^*y_2 \rangle.
+\end{aligned}$$
+
+Since we have the last line as true for every $x \in \mathcal{V}$, it must be that $T^*(y_1+y_2) = T^*y_1+T^*y_2$ for all $y_1, \, y_2 \in \mathcal{W}$. Show second property of linearity.
+
+$$\begin{aligned}
+\langle x, T^*(\alpha y) \rangle &= \langle Tx, \alpha y \rangle \\
+&= \overline{\alpha} \langle Tx, y \rangle \\
+&= \overline{\alpha} \langle x, T^* y \rangle \\
+&= \langle x, \alpha T^* y \rangle
+\end{aligned}$$
+
+Since we have the last line as true for every $x \in \mathcal{V}$, we have $T^*(\alpha y) = \alpha T^*y$ for all $y \in \mathcal{W}$. Show boundedness.
+
+$$ \begin{aligned}
+\|T^*y\|^2 &= \langle T^*y, T^*y \rangle \\
+&= \langle TT^*y, t \rangle \\
+&\leq \|TT^*y\|\cdot\|y\| \text{ by Cauchy-Schwartz} \\
+&\leq C\|T^*y\|\cdot\|y\| \text{ since $T$ is bounded by $C$.} \\
+\end{aligned}$$
+Dividing the first and last lines by $\|T^*y\|$:
+
+$$\begin{aligned}
+\|T^*y\| \leq C \cdot \|y\|
+\end{aligned}$$
+\end{proof}\end{solution}
+
+\question[10] Let $p,q \in \mathbb{N}$ and recall for $A \in \mathbb{R}^{p \times q}$, the norm $\Vert A \Vert_1$ is defined by
+$$\Vert A \Vert_1 = \max_{x \in \mathbb{R}^q\setminus\{0\}} \frac{\Vert Ax \Vert_1}{\Vert x \Vert_1}.$$
+Show that $\displaystyle \Vert A \Vert_1 = \max_{1 \leq j \leq q} \sum_{i=1}^p \vert a_{ij} \vert.$
+
+\begin{solution}\begin{proof}
+	Recall the standard unit basis vectors, 
+$$
+\{e^i:\quad e_j^i = \delta_{ij}\},
+$$
+where by the definition of the 1-norm, $\|e^i\|_1 = 1$ for all $i$. Multiplication of $e^j$ with $A$ gives
+
+$$
+\left(Ae^j\right)_{i} = A_{ij}; \quad \|Ae^j\|_1 = \sum_{i=1}^p|a_{ij}|. \quad (1)
+$$
+
+Now let
+
+$$
+k = \argmax_{1 \leq j \leq q} \|Ae^i\|_1 \implies \|Ae^k\|_1 = \max_{1 \leq j \leq q}\sum_{i=1}^p |a_{ij}| = \sum_{i=1}^p |a_{ik}| \quad (2)
+$$
+
+Note that for any $x^{(1)}, \, x^{(2)} \in \mathbb{R}^q$:
+$$
+\|x^{(1)}+x^{(2)}\|_1 = \sum_{i=1}^q \left(x^{(1)}+x^{(2)}\right)_{i} = \sum_{i=1}^q x^{(1)}_i + \sum_{i=1}^q x^{(2)}_i = \|x^{(1)}\|_1 + \|x^{(2)}\|_1
+$$
+
+This means, taken with the absolute homogeniety, that $\|\cdot\|_1$ is linear. So converting $x$ into standard basis vectors:
+$$ \begin{aligned}
+\|x\|_1 &= \left\| \sum_{i=1}^q |\alpha_i| e^i \right\|_1 \\
+&= \sum_{i=1}^q |\alpha_i|.
+\end{aligned}$$
+
+Now for any $x$, (converting $x$ into standard basis vectors): 
+$$\begin{aligned}
+\|Ax\|_1 &= \left|A\left(\alpha_1e^1 + \cdots + \alpha_qe^q\right)\right|
+\\ &= \sum_{i=0}^q |\alpha_i| \|A e^i\|_1
+\\ &\leq \|A e^k\|_1 \sum_{i=0}^q |\alpha_i| 
+\\ &= \|A e^k\|_1 \cdot \|x\|_1
+\end{aligned}$$
+
+Taking each side and dividing by $\|x\|_1$, and using the definition of $\|A\|_1$:
+
+$$\begin{aligned}
+\frac{\|Ax\|_1}{\|x\|_1} &\leq \|A e^k\|_1 \quad \forall x \in \mathbb{R}^q\\
+\implies \|A\|_1 &\leq \|A e^k\|_1 \\
+\end{aligned}$$
+
+Since $e^k$ is also a possible $x$, we know that $\|A\|_1$ is at least as big as $\frac{\|Ae^k\|_1}{\|e^k\|_1} = \|Ae^k\|_1$.
+
+Therefore, $\|A\|_1$ is bounded above and below by $\|Ae^k\|_1$, so by (2):
+$$
+\|A\|_1 = \|Ae^k\|_1 = \max_{1 \leq j \leq q}\sum_{i=1}^p |a_{ij}|.
+$$
+\end{proof}\end{solution}
+
+
+%%Question 5%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\question[3] Let $A \in \RR^{p\times q}$. Suppose that $A$ is {\em full-rank} and $p \geq q$. Recall that the orthogonal projection onto the subspace $\mathrm{Range}(A)$ is given by:
+\begin{equation*}
+	\mathrm{Proj}_{\mathrm{Range}(A)}(v) = A(A^{\top}A)^{-1}A^{\top}(v)
+\end{equation*}
+{\em (We assume $A$ is full rank so as to guarantee that $A^{\top}A$ is invertible.)}. Find a formula for the projection onto $\mathrm{Ker}(A^{\top})$. 
+
+\begin{solution}\begin{proof}
+Since $\mathbb{R}^{p \times q}$ is a finite vector space, any subspace (e.g., $\text{range}(A))$ follows the orthogonal decomposition theorem:
+
+$$
+v = p + s, \quad p \in \text{range}(A), \, s \in \left(\text{range}(A)\right)^\perp,
+$$
+
+With the Pythagorean Theorem for orthogonal compliments, for all $x, \, y$, and finite subspaces $\mathcal{V}$:
+
+$$
+x \in \mathcal{V}, \, y \in \mathcal{V}^\perp \implies \|x+y\|^2 = \|x\|^2 + \|y\|^2,
+$$
+
+for any vector $r$ in $\left(\text{range}(A)\right)^\perp$, we have $s-r \in \left(\text{range}(A)\right)^\perp$ since $\left(\text{range}(A)\right)^\perp$ is a subspace. Therefore,
+
+$$\begin{aligned}
+\|v-r\|^2 &= \|(v-s)-(s-r)\|^2 \\
+&= \|v-s\|^2 + \|s-r\|^2 \, \text{ by Pythagorean Theorem} \\
+&\geq \|v-s\|^2 \\
+\implies s &= \argmin_{r \in \left(\text{range}(A)\right)^\perp}\|v-r\| = \text{proj}_{\left(\text{range}(A)\right)^\perp}(v)
+\end{aligned}$$
+
+By the same argument, for any $q \in \text{range}(A)$:
+
+$$\begin{aligned}
+\|v-q\|^2 &= \|(v-p)-(p-q)\|^2\\
+&= \|v-p\|^2+\|p-q\|^2 \\
+&\geq \|v-p\|^2 \\
+\implies p &= \argmin_{q \in \text{range}(A)}\|v-q\| = \text{proj}_{\text{range}(A)}(v)
+\end{aligned}$$
+
+Finally, since $\text{ker}\left(A^\top\right) = \left(\text{range}(A)\right)^\perp$:
+$$\begin{aligned}
+\text{proj}_{\text{ker}\left(A^\top\right)}(v) &= \text{proj}_{\left(\text{range}(A)\right)^\perp}(v) \\
+&= s \\
+&= v-p \\
+&= v - \text{proj}_{\text{range}(A)}(v) \\
+&= v - A(A^\top A)^{-1}A^\top (v).
+\end{aligned}$$
+
+\end{proof}\end{solution}
+
+
+%%Question 6%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\question[10] Construct a $QR$ Factorization of $A$ and use it to find a least squares solution to $Ax = b$, where
+$$ A = \left[ \begin{array}{cc}
+1 & 2\\ 2 & 1\\ 1 & -1 \end{array} \right], \qquad  
+b = \left[ \begin{array}{c}
+2\\ 3\\ 0 \end{array} \right].$$ 
+
+\begin{solution}
+For $A = \begin{bmatrix} 1 & 2 \\ 2 & 1 \\ 1 & -1 \end{bmatrix}$:
+
+$$\begin{aligned}
+    u_1 = a_1 &= \begin{bmatrix} 1 \\ 2 \\ 1 \end{bmatrix}, \\
+    r_{11} = \|u_1\| &= \sqrt{6},\\
+    q_1 = \frac{u_1}{\|u_1\|} &= \frac{1}{\sqrt{6}}\cdot \begin{bmatrix} 1 \\ 2 \\ 1 \end{bmatrix}, \\
+    r_{12} = \left(a_2^\top q_1\right) &= \frac{1}{\sqrt{6}} \cdot \left\langle \begin{bmatrix} 2 \\ 1 \\ -1 \end{bmatrix} , \begin{bmatrix} 1 \\ 2 \\ 1 \end{bmatrix} \right\rangle \\
+    &= \frac{3}{\sqrt{6}}, \\
+    u_2 = a_2 - r_{12}q_1 
+    &= \begin{bmatrix} 2 \\ 1 \\ -1 \end{bmatrix} - \frac{3}{\sqrt{6}} \cdot \frac{1}{\sqrt{6}} \cdot \begin{bmatrix} 1 \\ 2 \\ 1 \end{bmatrix} \\
+    &= \begin{bmatrix} 2 \\ 1 \\ -1 \end{bmatrix} - \frac{1}{2}\cdot \begin{bmatrix} 1 \\ 2 \\ 1 \end{bmatrix} \\
+\end{aligned}$$
+
+$$\begin{aligned}
+	&= \frac{1}{2} \cdot \begin{bmatrix} 3 \\ 0 \\ -3 \end{bmatrix}, \\
+    r_{22} = \|u_2\| &= \frac{3}{\sqrt{2}}, \\
+    q_2 = \frac{u_2}{\|u_2\|} &= \frac{1}{\sqrt{2}} \begin{bmatrix} 1 \\ 0 \\ -1 \end{bmatrix}.
+\end{aligned}$$
+
+Therefore,
+
+$$\begin{aligned}
+    Q = \begin{bmatrix}
+        \frac{1}{\sqrt{6}} & \frac{1}{\sqrt{2}} \\
+        \frac{2}{\sqrt{6}} & 0 \\
+        \frac{1}{\sqrt{6}} & -\frac{1}{\sqrt{2}}
+    \end{bmatrix}, \\
+    R = \begin{bmatrix}
+        \sqrt{6} & \frac{3}{\sqrt{6}} \\
+        0 & \frac{3}{\sqrt{2}}
+    \end{bmatrix}.
+\end{aligned}$$
+
+Recall that to solve the least squares problem with $QR$ Factorization, we solve
+$$
+Rx = Q^\top b,
+$$
+
+where for $b = \begin{bmatrix} 2 \\ 3 \\ 0 \end{bmatrix}$, we have
+$$\begin{aligned}
+    Q^\top b &= \begin{bmatrix} \frac{1}{\sqrt{6}} & \frac{2}{\sqrt{6}} & \frac{1}{\sqrt{6}} \\ 
+        \frac{1}{\sqrt{2}} & 0 & -\frac{1}{\sqrt{2}} \end{bmatrix} 
+    \begin{bmatrix} 2 \\ 3 \\ 0 \end{bmatrix}
+    = \begin{bmatrix} \frac{8}{\sqrt{6}} \\ \sqrt{2} \end{bmatrix}.
+\end{aligned}$$
+
+Then we solve using back substitution, i.e. Gaussian Elimination:
+$$\begin{aligned}
+    \left[\begin{array}{cc|c}
+        \sqrt{6} & \frac{3}{\sqrt{6}} & \frac{8}{\sqrt{6}} \\
+        0 & \frac{3}{\sqrt{2}} & \sqrt{2} \\
+    \end{array}\right], \\
+    \left[\begin{array}{cc|c}
+        \sqrt{6} & \frac{3}{\sqrt{6}} & \frac{8}{\sqrt{6}} \\
+        0 & 1 & \frac{2}{3}
+    \end{array}\right], \\
+    \left[\begin{array}{cc|c}
+        \sqrt{6} & 0 & \frac{8}{\sqrt{6}} - \frac{2}{3} \cdot \frac{3}{\sqrt{6}} \\
+        0 & 1 & \frac{2}{3}
+    \end{array}\right], \\
+    \left[\begin{array}{cc|c}
+        \sqrt{6} & 0 & \sqrt{6} \\
+        0 & 1 & \frac{2}{3}
+    \end{array}\right], \\
+    \left[\begin{array}{cc|c}
+        1 & 0 & 1 \\
+        0 & 1 & \frac{2}{3}
+    \end{array}\right], \\
+\end{aligned}$$
+
+Therefore, the vector $x$ that solves the least squares problem is $\begin{bmatrix} 1 \\ \frac{2}{3} \end{bmatrix}$. Plugging in to verify the value is small:
+
+$$\begin{aligned}
+Ax - b &= \begin{bmatrix} 1 & 2 \\ 2 & 1 \\ 1 & -1 \end{bmatrix} \cdot \begin{bmatrix} 1 \\ \frac{2}{3} \end{bmatrix} - \begin{bmatrix} 2 \\ 3 \\ 0 \end{bmatrix} \\
+&= \begin{bmatrix} 2\, \frac{1}{3} \\ 2\, \frac{2}{3} \\ \frac{1}{3} \end{bmatrix} - \begin{bmatrix} 2 \\ 3 \\ 0 \end{bmatrix} \\
+&= \begin{bmatrix} \frac{1}{3} \\ -\frac{1}{3} \\ \frac{1}{3} \end{bmatrix},
+\end{aligned}$$
+
+which seems like a very reasonable minimum.
+
+\end{solution}
+
+\end{questions}
+
+\end{document}

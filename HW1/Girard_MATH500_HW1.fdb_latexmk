@@ -1,7 +1,7 @@
 # Fdb version 4
-["pdflatex"] 1788377614.8764 "c:/Users/cjgir/Documents/Work/26F/Linear_Vector_Spaces/HW1/Girard_MATH500_HW1.tex" "Girard_MATH500_HW1.pdf" "Girard_MATH500_HW1" 1788377618.01871 0
+["pdflatex"] 1788978603.84169 "c:/Users/cjgir/Documents/Work/MS_Semesters/26F/Linear_Vector_Spaces/HW1/Girard_MATH500_HW1.tex" "Girard_MATH500_HW1.pdf" "Girard_MATH500_HW1" 1788978609.92123 0
   "../bmacros.tex" 1788279331 13836 d7c47ab509c70b4444b3efd5f7f24a35 ""
-  "C:/Users/cjgir/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map" 1788370966 82845 61cd0b62b4b3ff8abe9a94ac0f89d652 ""
+  "C:/Users/cjgir/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map" 1788978308 279951 350c447ee561dacf7b56b5be9c4a4cb1 ""
   "C:/Users/cjgir/AppData/Local/MiKTeX/fonts/pk/ljfour/public/bbm/dpi600/bbm12.pk" 1788362843 8448 9404b9dae1909162a42a549eb58fbd49 ""
   "C:/Users/cjgir/AppData/Local/MiKTeX/fonts/pk/ljfour/public/bbold/dpi600/bbold12.pk" 1788370973 14804 e71da19966a43c5ab8f2ef852acc09ef ""
   "C:/Users/cjgir/AppData/Local/MiKTeX/fonts/tfm/public/bbm/bbm12.tfm" 1788362838 556 710091e9bfd7488f1b5667243215698b ""
@@ -138,10 +138,10 @@
   "C:/Users/cjgir/AppData/Local/Programs/MiKTeX/tex/latex/wasysym/uwasy.fd" 1579693002 2296 c50bf1089c7a46a0d4e9a119e980be4e ""
   "C:/Users/cjgir/AppData/Local/Programs/MiKTeX/tex/latex/wasysym/wasysym.sty" 1579693002 11252 7fbfbe7bbcbe1f73acbe32ae2f10c666 ""
   "C:/Users/cjgir/AppData/Local/Programs/MiKTeX/tex/latex/xcolor/xcolor.sty" 1729265222 55384 b454dec21c2d9f45ec0b793f0995b992 ""
-  "Girard_MATH500_HW1.aux" 1788377617 3190 ceec62a07dc4e3d2f48a4bd544330378 "pdflatex"
-  "Girard_MATH500_HW1.out" 1788377617 0 d41d8cd98f00b204e9800998ecf8427e "pdflatex"
+  "Girard_MATH500_HW1.aux" 1788978609 3190 ceec62a07dc4e3d2f48a4bd544330378 "pdflatex"
+  "Girard_MATH500_HW1.out" 1788978607 0 d41d8cd98f00b204e9800998ecf8427e "pdflatex"
   "Girard_MATH500_HW1.tex" 1788377614 16794 a93ace2b933fcc06ed5d1c0a40ee9d3a ""
-  "c:/Users/cjgir/Documents/Work/26F/Linear_Vector_Spaces/HW1/Girard_MATH500_HW1.tex" 1788377614 16794 a93ace2b933fcc06ed5d1c0a40ee9d3a ""
+  "c:/Users/cjgir/Documents/Work/MS_Semesters/26F/Linear_Vector_Spaces/HW1/Girard_MATH500_HW1.tex" 1788377614 16794 a93ace2b933fcc06ed5d1c0a40ee9d3a ""
   (generated)
   "Girard_MATH500_HW1.aux"
   "Girard_MATH500_HW1.log"

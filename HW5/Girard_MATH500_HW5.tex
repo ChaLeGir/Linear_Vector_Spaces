@@ -1,0 +1,402 @@
+\documentclass[addpoints,12pt,answers]{exam}
+\usepackage{amsmath, amsthm, amssymb}
+\usepackage{accents}
+\usepackage[margin=1in]{geometry}  % set the margins to 1in on all sides
+\usepackage{color}
+\usepackage{xspace}
+\usepackage{xcolor}
+\input{../bmacros}
+\newcommand{\mybox}[1]{\fbox{\parbox[h]{0.9\linewidth}{#1}}}
+\pagestyle{empty}
+
+\usepackage[most]{tcolorbox}
+\definecolor{coloradoRed}{rgb}{0.80,0.27,0.16}
+\renewcommand{\solutiontitle}{\noindent\textcolor{coloradoRed}{\textbf{Answer:}}\par\noindent}
+\usepackage{enumitem}
+\usepackage{bbm}
+\usepackage{bbold}
+\pagestyle{empty}
+
+\begin{document}
+
+\begin{flushleft}
+
+\textbf{Department of Applied Mathematics and Statistics}
+
+\textbf{COLORADO SCHOOL OF MINES}\\
+
+
+MATH $500$: Linear Vector Spaces \\
+Charles Girard
+\end{flushleft}
+
+\begin{center}
+{\bf Homework 05} \\
+{\bf Due Tuesday, December 1, 2026} \\
+\end{center}
+
+\noindent
+
+
+\hrulefill
+\vskip 0.1truein
+
+\begin{questions}
+
+\question 
+\begin{parts}
+    \part[2] What does it mean for a matrix $Q \in \RR^{m\times m}$ to be orthogonal? 
+    \part[4] Suppose that $Q \in \RR^{m\times m}$ is orthogonal. Show that for any $x,y\in \RR^m$, 
+    \begin{equation*}
+        \langle Qx, Qy \rangle = \langle x, y \rangle.
+    \end{equation*}
+    \part[2] Now show that for any $x \in \RR^m$,
+    \begin{equation*}
+        \|Qx\|_2 = \|x\|_2.
+    \end{equation*}
+    \part[2] Consider the operator norm of a matrix $A \in \RR^{m \times m}$ defined by
+    \begin{equation}
+        \|A\|_{2} = \max_{x \in \RR^m \setminus \{0\}} \frac{\|Ax\|_2}{\|x\|_2}.
+        \label{eq:matrix_norm_definition}
+    \end{equation}
+    Show that if $Q$ is orthogonal, then $\|Q\|_{2} = 1$.
+\part[4] Now suppose $Q_1,Q_2\in\mathbb{R}^{m\times m}$ are orthogonal while $A \in \RR^{m\times m}$ is any square matrix. Show that 
+\begin{equation*}
+    \|Q_1AQ_2\|_2 = \|A\|_2.
+\end{equation*}
+\end{parts}
+
+\begin{solution}
+\begin{enumerate}[label=(\alph*)]
+    \item $Q \in \RR^{m \times m}$ is orthogonal if $Q^\top Q = I_m$, where $I_m$ is the $m \times m$ identity matrix.
+    
+    Equivalently, $Q^{-1} = Q^\top$ (directly from the definition above) and the columns and rows of $Q$ form an orthonormal set of $\RR^m$.
+
+    \item \begin{proof} For any $x,y \in \RR^m$ and $Q \in \RR^{m \times m}$ orthogonal, we have
+    \begin{equation}
+    \begin{aligned}
+        \langle Qx, Qy \rangle = (Qx)^\top (Qy) = x^\top Q^\top Q y = x^\top y = \langle x, y \rangle.
+    \end{aligned}
+    \end{equation}
+    \end{proof}
+
+    \item 
+    \begin{proof} For any $x \in \RR^m$ and $Q \in \RR^{m \times m}$ orthogonal, we have
+    \begin{equation}
+    \|Qx\|_2 = \sqrt{\langle Qx, Qx \rangle} = \sqrt{\langle x, x \rangle} = \|x\|_2.
+    \end{equation}
+    \end{proof}
+    \item
+    \begin{proof} For any $Q \in \RR^{m \times m}$ orthogonal, we have
+    \begin{equation}
+        \|Q\|_2 = \max_{x \in \RR^m \setminus \{0\}} \frac{\|Qx\|_2}{\|x\|_2} = \max_{x \in \RR^m \setminus \{0\}} \frac{\|x\|_2}{\|x\|_2} = 1.
+    \end{equation}
+    \end{proof}
+    \item
+    \begin{proof} For any $Q_1,Q_2 \in \RR^{m \times m}$ orthogonal and any $A \in \RR^{m \times m}$, we have
+    \begin{equation}
+        \|Q_1 A Q_2\|_2 = \max_{x \in \RR^m \setminus \{0\}} \frac{\|Q_1 A Q_2 x\|_2}{\|x\|_2} = \max_{x \in \RR^m \setminus \{0\}} \frac{\|A Q_2 x\|_2}{\|x\|_2}.
+    \end{equation}
+    Let $y = Q_2 x$, then $\|y\|_2 = \|x\|_2$ and
+    \begin{equation}
+        \|Q_1 A Q_2\|_2 = \max_{y \in \RR^m \setminus \{0\}} \frac{\|A y\|_2}{\|y\|_2} = \|A\|_2.
+    \end{equation}
+    \end{proof}
+
+\end{enumerate}
+\end{solution}
+
+\question[10]  Let $T: \mcV \rightarrow \mcV$ be linear and $k \in \mathbb{N}$. Show that if $\lambda_1, \ldots, \lambda_k$ are distinct eigenvalues of $T$ and $v_1, \ldots, v_k$ are any associated eigenvectors, then the set $S = \{ v_1, \ldots, v_k\}$ is linearly independent.
+
+\begin{solution}
+    \begin{proof}
+    Suppose we have an $n \in \{1, \dots, k\}$ and a linear combination
+    \begin{equation}
+    v_n = \sum_{i \in \{1, \dots, k\} \setminus \{n\}} \alpha_i v_i,
+    \end{equation}
+    then applying $T$ to both sides gives
+    \begin{equation}
+    \lambda_n v_n = \sum_{i \in \{1, \dots, k\} \setminus \{n\}} \alpha_i \lambda_i v_i.
+    \end{equation}
+    Subtracting $\lambda_n$ times the original linear combination from this equation yields
+    \begin{equation}
+    0 = \sum_{i \in \{1, \dots, k\} \setminus \{n\}} \alpha_i (\lambda_i - \lambda_n) v_i.
+    \end{equation}
+    Since the eigenvalues are distinct, $\lambda_i - \lambda_n \neq 0$ for all $i \neq n$, and by induction on $k$, the set $\{v_1, \ldots, v_k \} \setminus \{v_n\}$ is linearly independent, which implies $\alpha_i = 0$ for all $i \neq n$. Hence $v_n$ cannot be written as a linear combination of the other eigenvectors, proving that $S$ is linearly independent.
+\end{proof}
+\end{solution}
+
+\question[6] Recall that for $p \in [1,\infty]$ the operator norm on $\CC^{m\times m}$ induced by the vector norm $\|\cdot\|_p$ on $\CC^m$ is 
+\begin{equation}
+\|A\|_p = \sup_{v \in \CC^m\setminus\{0\}} \frac{\|Av\|_p}{\|v\|_p}.
+\end{equation}
+ Show that, for any $A \in \CC^{m\times m}$ and any eigenvalue of $A$, denoted by $\lambda \in \mathbb{C}$, it holds that
+\[
+	| \lambda | \leq \| A \|_p.
+\]
+
+\begin{solution}
+    \begin{proof}
+        \[
+        \| \lambda v\|_p = \left( \sum_{i=1}^m |\lambda v_i|^p \right)^{1/p} = |\lambda| \left( \sum_{i=1}^m |v_i|^p \right)^{1/p} = |\lambda| \|v\|_p
+        \]
+        for any eigenvector $v$ associated with $\lambda$. Since $v \neq 0$, we have
+        \[
+            |\lambda| = |\lambda|\frac{\| v\|_p}{\|v\|_p} = \frac{\|\lambda v\|_p}{\|v\|_p} = \frac{\|Av\|_p}{\|v\|_p} \leq \|A\|_p.
+        \]
+    \end{proof}
+\end{solution}
+
+\question Recall that we say $A,B \in \CC^{m\times m}$ are similar if there exists an invertible $P \in \CC^{m\times m}$ such that $A = PBP^{-1}$.
+\begin{parts}
+\part[3] Show that if $A$ and $B$ are similar, then they have the same eigenvalues. 
+\part[3] Show that if $A$ and $B$ are similar, then they are similar to the same Jordan matrix.
+\end{parts}
+
+\begin{solution}
+\begin{enumerate}[label=(\alph*)]
+    \item 
+    \begin{proof}
+    Suppose $A$ and $B$ are similar, and $\lambda$ is an eigenvalue of $A$. Then there exists a nonzero vector $v$ such that $Av = \lambda v$. Then
+    \[
+    \lambda v = Av = PBP^{-1}v.
+    \]
+    Let $w = P^{-1}v$, which is nonzero since $P$ is invertible. Then
+    \[
+    \lambda w = \lambda P^{-1}v = P^{-1} \lambda v = P^{-1} PBP^{-1} v = P^{-1} P B w = B w.
+    \]
+    showing that $\lambda$ is an eigenvalue of $B$ with eigenvector $w$. This proves that every eigenvalue of $A$ is an eigenvalue of $B$. By symmetry, the reverse also holds, so $A$ and $B$ have the same eigenvalues.
+    \end{proof}
+    \item 
+    \begin{proof}
+    Suppose $A$ is similar to the Jordan matrix $J$, so there exists an invertible matrix $Q$ such that $A = Q J Q^{-1}$. Then with $A$ and $B$ similar, 
+    \[
+    B = PQJQ^{-1}P^{-1} = (PQ)J(PQ)^{-1}
+    \]
+    Therefore, $B$ is similar to the same Jordan matrix $J$.
+    \end{proof}
+\end{enumerate}
+\end{solution}
+
+\question Let $A = \left[ \begin{array}{ccc}
+1 & 1 & 0 \\
+0 & 1 & 1 \\
+1 & 0 & 1
+\end{array} \right]$
+and let $B$ be a skew-Hermitian matrix, i.e. $B^H = -B$.
+\begin{parts}
+	\part[6] Determine whether $A$ is (i) unitary, (ii) Hermitian, (iii) normal. Justify your answers.
+	\part[2] Is $A$ unitarily diagonalizable? Justify your answer.
+	\part[2] Prove that $C = iB$ is Hermitian, where $i= \sqrt{-1}$.
+	\part[2] Prove that the eigenvalues of $B$ are purely imaginary; that is, show that if $\lambda$ is an eigenvalue of $B$ then $\lambda = \beta i$ where $\beta \in \mathbb{R}$.
+\end{parts}
+
+\begin{solution}
+\begin{enumerate}[label=(\alph*)]
+    \item 
+    \begin{enumerate}[label=(\roman*)]
+        \item $A$ is unitary if $A^H A = I$. Compute $A^H A$:
+\[
+A^H = \begin{bmatrix} 1 & 0 & 1 \\ 1 & 1 & 0 \\ 0 & 1 & 1 \end{bmatrix}, \quad
+A^H A = \begin{bmatrix} 2 & 1 & 1 \\ 1 & 2 & 1 \\ 1 & 1 & 2 \end{bmatrix} \neq I.
+\]
+Hence, $A$ is not unitary.
+        \item $A$ is Hermitian if $A^H = A$. Here,
+\[
+A^H = \begin{bmatrix} 1 & 0 & 1 \\ 1 & 1 & 0 \\ 0 & 1 & 1 \end{bmatrix} \neq A.
+\]
+Hence, $A$ is not Hermitian.
+        \item $A$ is normal if $A^H A = A A^H$. Compute $A A^H$:
+\[
+A A^H = \begin{bmatrix} 2 & 1 & 1 \\ 1 & 2 & 1 \\ 1 & 1 & 2 \end{bmatrix} = A^H A.
+\]
+Hence, $A$ is normal.
+    \end{enumerate}
+    \item Recall the Spectral Theorem, that is $A$ is normal iff it is unitarily diagonalizable. Since we have shown that $A$ is normal, it follows that $A$ is unitarily diagonalizable.
+    \item \begin{proof} Since $B$ is skew-Hermitian, and using the property $(\alpha A)^H = \overline{\alpha} A^H$ for any scalar $\alpha$ and matrix $A$, we have
+    \[
+    C^H = (iB)^H = -i  B^H = (-i)(-B) = iB = C.
+    \]
+    Therefore, $C$ is Hermitian.
+    \end{proof}
+\item \begin{proof}  Suppose $\lambda$ is an eigenvalue of $B$ with eigenvector $v$, so $Bv = \lambda v$. Then
+\[
+v^H B v = \lambda v^H v = \lambda \|v\|^2.
+\]
+We will use the conjugate transpose of this result,
+\[
+(v^H B v)^H = (\lambda \|v\|^2)^H = \overline{\lambda} \|v\|^2.
+\]
+Since $B$ is skew-Hermitian,
+\[
+(v^H B v)^H = -v^H B v = -\lambda \|v\|^2 = \overline{\lambda} \|v\|^2.
+\]
+Hence, $\overline{\lambda} = -\lambda$, which implies $\lambda$ is purely imaginary.
+\end{proof}
+
+\end{enumerate}
+\end{solution}
+
+\question Consider the matrix 
+\begin{equation}
+	\mA = \begin{bmatrix} -2 & 11 \\ -10 & 5 \end{bmatrix}.
+\end{equation}
+
+\begin{parts}
+	\part[8] Determine, by hand, the SVD of $\mA$ in the form $\mA = \mU\Sigma\mV^{\top}$. That is, determine $\mU,\Sigma,$ and $\mV$. {\em Note that the SVD is not unique---your answer may differ by some negative signs, which is fine.} 
+	
+	\part[4] Find $\mA^{-1}$ using the SVD you've computed. 
+
+    \end{parts}
+	
+\begin{solution}
+    \begin{enumerate}[label=(\alph*)]
+        \item \textbf{Step 1. Compute $A^T A$.}
+        \[
+        A^T A = \begin{bmatrix} -2 & -10 \\ 11 & 5 \end{bmatrix} \begin{bmatrix} -2 & 11 \\ -10 & 5 \end{bmatrix} = \begin{bmatrix} 104 & -72 \\ -72 & 146 \end{bmatrix}
+        \]
+        \textbf{Step 2. Compute the eigenvalues of $A^T A$, and the singular values of $A$.}
+\[
+\det(A^T A - \lambda I) = \det\begin{bmatrix} 104-\lambda & -72 \\ -72 & 146-\lambda \end{bmatrix} = (104-\lambda)(146-\lambda) - (-72)(-72) = 0
+\]
+\begin{equation}
+\begin{aligned}
+    \lambda^2 - 250 \lambda + 104 \cdot 146 - 5184 &= \lambda^2 - 250 \lambda + 10000 \\
+    &= (\lambda -200)(\lambda -50) = 0, \\
+    &\implies \lambda_1 = 200, \quad \lambda_2 = 50.
+\end{aligned}
+\end{equation}
+Therefore, the singular values of $A$ are $\sigma_1 = \sqrt{200} = 10\sqrt{2}$ and $\sigma_2 = \sqrt{50} = 5\sqrt{2}$.
+
+\textbf{Step 3. Compute the eigenvectors of $A^T A$.}
+For $\lambda_1 = 200$, we solve $(A^T A - 200 I)v = 0$:
+\begin{equation}
+\begin{aligned}
+    \begin{bmatrix} 104-200 & -72 \\ -72 & 146-200 \end{bmatrix} v &= \begin{bmatrix} -96 & -72 \\ -72 & -54 \end{bmatrix} v = 0, \\
+    &\implies -4v_1 - 3v_2 = 0, \\
+    &\implies v_1 = \begin{bmatrix} -3 \\ 4 \end{bmatrix} \text{ is an eigenvector,} \\
+    &\implies v_1 = \frac{1}{5}\begin{bmatrix} -3 \\ 4 \end{bmatrix} \text{ is a normalized eigenvector.}
+\end{aligned}
+\end{equation}
+
+For $\lambda_2 = 50$, we repeat the process:
+\begin{equation}
+    \begin{aligned}
+    \begin{bmatrix} 104-50 & -72 \\ -72 & 146-50 \end{bmatrix} v &= \begin{bmatrix} 54 & -72 \\ -72 & 96 \end{bmatrix} v = 0, \\
+    &\implies 3v_1 - 4v_2 = 0, \\
+    &\implies v_2 = \begin{bmatrix} 4 \\ 3 \end{bmatrix} \text{ is an eigenvector,} \\
+    &\implies v_2 = \frac{1}{5}\begin{bmatrix} 4 \\ 3 \end{bmatrix} \text{ is a normalized eigenvector.}
+    \end{aligned}
+\end{equation}
+
+\textbf{Step 4. Form the matrix $V$ from the normalized eigenvectors of $A^T A$.}
+\[
+v_1 = \frac{1}{5}\begin{bmatrix} -3 \\ 4 \end{bmatrix}, \quad v_2 = \frac{1}{5}\begin{bmatrix} 4 \\ 3 \end{bmatrix}, \quad V = \begin{bmatrix} -3/5 & 4/5 \\ 4/5 & 3/5 \end{bmatrix}.
+\]
+
+\textbf{Step 5. Compute the matrix $U$ from $u_i = \frac{Av_i}{\sigma_i}$.}
+\begin{equation}
+\begin{aligned}
+u_1 &= \frac{1}{5\cdot 10\sqrt{2}}\begin{bmatrix} -2 & 11 \\ -10 & 5 \end{bmatrix} \begin{bmatrix} -3 \\ 4 \end{bmatrix} \\
+&= \frac{1}{10\sqrt{2}} \begin{bmatrix} 50 \\ 50 \end{bmatrix} \\
+&= \frac{1}{10\sqrt{2}} \begin{bmatrix} 10 \\ 10 \end{bmatrix} \\
+&= \frac{1}{\sqrt{2}} \begin{bmatrix} 1 \\ 1 \end{bmatrix}.
+\end{aligned}
+\end{equation}
+
+\begin{equation}
+\begin{aligned}
+u_2 &= \frac{1}{5\cdot 5\sqrt{2}}\begin{bmatrix} -2 & 11 \\ -10 & 5 \end{bmatrix} \begin{bmatrix} 4 \\ 3 \end{bmatrix} \\
+&= \frac{1}{25\sqrt{2}} \begin{bmatrix} 25 \\ -25 \end{bmatrix} \\
+&= \frac{1}{\sqrt{2}} \begin{bmatrix} 1 \\ -1 \end{bmatrix}.
+\end{aligned}
+\end{equation}
+
+\textbf{Step 6. Fully construct the SVD and verify it.}
+\begin{equation}
+\begin{aligned}
+A = U \Sigma V^T &= \frac{1}{5\sqrt{2}}\begin{bmatrix} 1 & 1 \\ 1 & -1 \end{bmatrix} \begin{bmatrix} 10\sqrt{2} & 0 \\ 0 & 5\sqrt{2} \end{bmatrix} \begin{bmatrix} -3 & 4 \\ 4 & 3 \end{bmatrix}^T \\
+&= \begin{bmatrix} 1 & 1 \\ 1 & -1 \end{bmatrix} \begin{bmatrix} 2 & 0 \\ 0 &  1 \end{bmatrix} \begin{bmatrix} -3 & 4 \\ 4 & 3 \end{bmatrix}^T \\
+&= \begin{bmatrix} 1 & 1 \\ 1 & -1 \end{bmatrix} \begin{bmatrix} -6 & 8 \\ 4 & 3 \end{bmatrix} \\
+&= \begin{bmatrix} -6+8 & 3+8 \\ -6-4 & 8-3 \end{bmatrix} \\
+&= \begin{bmatrix} 2 & 11 \\ -10 & 5 \end{bmatrix} = A.
+\end{aligned}
+\end{equation}
+
+\item Use $A^{-1} = V \Sigma^{-1} U^T$ to compute the inverse of $A$.
+\[
+\Sigma^{-1} = \begin{bmatrix} \frac{1}{10\sqrt{2}} & 0 \\ 0 & \frac{1}{5\sqrt{2}} \end{bmatrix}.
+\]
+Therefore, we can compute the inverse of $A$ as
+\begin{equation}
+\begin{aligned}
+A^{-1} = V \Sigma^{-1} U^T &= \frac{1}{5\sqrt{2}} \begin{bmatrix} -3 & 4 \\ 4 & 3 \end{bmatrix} \begin{bmatrix} \frac{1}{10\sqrt{2}} & 0 \\ 0 & \frac{1}{5\sqrt{2}} \end{bmatrix} \begin{bmatrix} 1 & 1 \\ 1 & -1 \end{bmatrix}^T \\
+&= \frac{1}{50}\begin{bmatrix} -3 & 4 \\ 4 & 3 \end{bmatrix} \begin{bmatrix} \frac{1}{2} & 0 \\ 0 & 1 \end{bmatrix} \begin{bmatrix} 1 & 1 \\ 1 & -1 \end{bmatrix} \\
+&= \frac{1}{50} \begin{bmatrix} -3 & 4 \\ 4 & 3 \end{bmatrix} \begin{bmatrix} \frac{1}{2} & \frac{1}{2} \\ 1 & -1 \end{bmatrix} \\
+&= \frac{1}{50} \begin{bmatrix} -\frac{3}{2}+4 & -\frac{3}{2}-4 \\ 2+3 & 2-3 \end{bmatrix} \\
+&= \frac{1}{50} \begin{bmatrix} \frac{5}{2} & -\frac{11}{2} \\ 5 & -1 \end{bmatrix} \\
+&= \frac{1}{100} \begin{bmatrix} 5 & -11 \\ 10 & -2 \end{bmatrix}.
+\end{aligned}
+\end{equation}
+
+Once we have $A^{-1}$, we can verify that $A A^{-1} = I$.
+\begin{equation}
+\begin{aligned}
+A A^{-1} &= \frac{1}{100} \begin{bmatrix} -2 & 11 \\ -10 & 5 \end{bmatrix} \begin{bmatrix} 5 & -11 \\ 10 & -2 \end{bmatrix} \\
+&= \frac{1}{100} \begin{bmatrix} -10+110 & 22-22 \\ -50+50 & 110-10 \end{bmatrix} \\
+&= \frac{1}{100} \begin{bmatrix} 100 & 0 \\ 0 & 100 \end{bmatrix} \\
+&= \begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix} = I.
+\end{aligned}
+\end{equation}
+
+
+    \end{enumerate}
+\end{solution}
+
+\question Recall the left-shift operator $T_L: \ell_2(\mathbb{R}) \to \ell_2(\mathbb{R})$ is defined as
+\begin{equation*}
+    T_L\left((x_1,x_2,x_3,x_4,\ldots) \right) = (x_2,x_3,x_4,\ldots).
+\end{equation*}
+As shown in class and on midterm 2, its adjoint is the right shift operator: $T_L^{\star} = T_R$ where
+\begin{equation*}
+    T_R\left((y_1,y_2,y_3,y_4,\ldots )\right) = (0,y_1,y_2,y_3,\ldots).
+\end{equation*}
+\begin{parts}
+
+\part[4] Show that $T_L$ is {\em not} self-adjoint.
+
+\part[6] Describe all the eigenpairs of $T_L$.
+
+\end{parts}
+
+\begin{solution}
+    \begin{enumerate}[label=(\alph*)]
+        \item \begin{proof} Consider arbitrary sequences $x = (x_1, x_2, x_3, \ldots)$ and $y = (y_1, y_2, y_3, \ldots)$ in $\ell_2(\mathbb{R})$. Then
+        \[
+        \langle T_L x, y \rangle = x_2y_1 + x_3y_2 + \ldots + x_{n+1}y_n + \ldots,
+        \]
+        but
+        \[
+        \langle x, T_L y \rangle = x_1y_2 + x_2y_3 + \ldots + x_ny_{n+1} + \ldots,
+        \]
+        and these expressions are not equal in general. Therefore, $T_L$ is not self-adjoint.
+        \end{proof}
+
+        \item For $(\lambda, x)$ to be an eigenpair of $T_L$, we must have $T_L x = \lambda x$. Then
+        \[
+        \lambda x_1 = x_2, \, \lambda x_2 = x_3 , \, \ldots, \, \lambda x_n = x_{n+1},\, \ldots
+        \]
+        Therefore we must have the set of all eigenpairs of $T_L$ as
+        \[
+        \left\{ (\lambda, x): \, |\lambda| < 1, \, \lambda \neq 0, \, x_1 \neq 0, \, x = (x_1, \lambda x_1, \lambda^2 x_1, \ldots, \lambda^{n-1}x_1, \ldots) \right\}.
+        \]
+        An easier way to say this would be all nonzero $\lambda$ in between $\pm 1$ and nonzero $x$ that decay geometrically by a factor of $\lambda$.
+        We place the restriction on $|\lambda|$ to ensure that $x$ decays geometrically and so belongs to $\ell_2(\mathbb{R})$.
+        We don't need to place any restriction on $x_1$.
+        Therefore, the set has two degrees of freedom: one for the choice of $\lambda$ in $(-1,0) \cup (0,1)$ and one for the choice of $x_1 \in \mathbb{R} \setminus \{0\}$.
+    \end{enumerate}
+\end{solution}
+
+\end{questions}
+
+\end{document}
